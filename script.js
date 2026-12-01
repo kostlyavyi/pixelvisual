@@ -90,59 +90,107 @@ function mountPage() {
 
   const releaseList = document.querySelector('#releaseList');
   if (releaseList) {
-    // Add releases newest-first. Each archive must exist inside downloads/.
-    const releases = [];
+    const releases = [
+      { version: '1.2', minecraft: '1.21.4', file: 'https://github.com/kostlyavyi/pixelvisual/releases/download/minecraft-1.21.4/Pixel-1.2.jar' },
+      { version: '1.1', minecraft: '1.21.4', file: 'https://github.com/kostlyavyi/pixelvisual/releases/download/minecraft-1.21.4/Pixel-1.1.jar' },
+      { version: '1.0', minecraft: '1.21.4', file: 'https://github.com/kostlyavyi/pixelvisual/releases/download/minecraft-1.21.4/Pixel-1.0.jar' }
+    ];
     const archiveList = document.querySelector('#archiveList');
     const archiveToggle = document.querySelector('#archiveToggle');
     const archiveCount = document.querySelector('#archiveCount');
     const note = document.querySelector('#downloadNote');
     const downloadButton = document.querySelector('#downloadButton');
+    const versionStamp = document.querySelector('#versionsStamp');
+    const versionButtons = [...document.querySelectorAll('[data-minecraft-version]')];
+    let selectedMinecraft = '1.21.4';
+    let selectedRelease = null;
 
-    if (!releases.length) {
-      releaseList.innerHTML = '<p class="release-empty">Загруженных версий пока нет.</p>';
-      if (archiveCount) archiveCount.textContent = '0 версий';
-      if (archiveToggle) archiveToggle.disabled = true;
-      downloadButton?.removeAttribute('href');
-      downloadButton?.setAttribute('aria-disabled', 'true');
-      downloadButton?.classList.add('is-disabled');
-      if (note) note.textContent = 'Добавь архив мода в папку downloads, чтобы включить загрузку.';
-    } else {
-      let selected = releases.find(release => release.latest) || releases[0];
-      const renderRelease = (release, container) => {
-        const row = document.createElement('button');
-        row.type = 'button';
-        row.className = 'release-card';
-        row.setAttribute('aria-pressed', String(release === selected));
-        const badge = release.latest ? '<i>ПОСЛЕДНЯЯ</i>' : '';
-        row.innerHTML = `<span class="release-icon">JAR</span><span class="release-main"><b>PixelVisual v${release.version} ${badge}</b><small>${release.game}</small></span><span class="release-meta">${release.date}<em>↗</em></span>`;
-        row.addEventListener('click', () => {
-          selected = release;
-          document.querySelectorAll('.release-card').forEach(card => card.setAttribute('aria-pressed', String(card === row)));
-          downloadButton.href = release.file;
-          downloadButton.download = '';
-          downloadButton.classList.remove('is-disabled');
-          downloadButton.setAttribute('aria-disabled', 'false');
-          if (note) note.textContent = `Выбрана версия ${release.version}.`;
-        });
-        container.append(row);
-      };
-      releases.filter(release => release.latest).forEach(release => renderRelease(release, releaseList));
-      const oldReleases = releases.filter(release => !release.latest);
-      oldReleases.forEach(release => renderRelease(release, archiveList));
-      if (archiveCount) archiveCount.textContent = `${oldReleases.length} старых версий`;
-      if (selected.file) {
-        downloadButton.href = selected.file;
-        downloadButton.download = '';
-        downloadButton.classList.remove('is-disabled');
-        downloadButton.setAttribute('aria-disabled', 'false');
+    const setDownload = release => {
+      selectedRelease = release;
+      document.querySelectorAll('.release-card').forEach(card => card.setAttribute('aria-pressed', String(card.dataset.release === release?.version)));
+      if (!release) {
+        downloadButton?.removeAttribute('href');
+        downloadButton?.removeAttribute('download');
+        downloadButton?.setAttribute('aria-disabled', 'true');
+        downloadButton?.classList.add('is-disabled');
+        return;
       }
-      archiveToggle?.addEventListener('click', () => {
-        const expanded = archiveToggle.getAttribute('aria-expanded') !== 'true';
-        archiveToggle.setAttribute('aria-expanded', String(expanded));
-        archiveList.hidden = !expanded;
-        archiveToggle.querySelector('span').textContent = expanded ? '▾' : '▸';
+      downloadButton.href = release.file;
+      downloadButton.download = '';
+      downloadButton.classList.remove('is-disabled');
+      downloadButton.setAttribute('aria-disabled', 'false');
+      if (note) note.textContent = `Выбрана PixelVisual ${release.version} для Minecraft Java Edition ${release.minecraft} · Fabric.`;
+    };
+
+    const renderRelease = (release, container, latest) => {
+      const row = document.createElement('button');
+      row.type = 'button';
+      row.className = 'release-card';
+      row.dataset.release = release.version;
+      row.setAttribute('aria-pressed', String(release === selectedRelease));
+      const icon = document.createElement('span');
+      icon.className = 'release-icon';
+      icon.textContent = 'JAR';
+      const main = document.createElement('span');
+      main.className = 'release-main';
+      const name = document.createElement('b');
+      name.textContent = `PixelVisual ${release.version}${latest ? ' · ПОСЛЕДНЯЯ' : ''}`;
+      const details = document.createElement('small');
+      details.textContent = `Minecraft ${release.minecraft} · Fabric`;
+      main.append(name, details);
+      const meta = document.createElement('span');
+      meta.className = 'release-meta';
+      meta.textContent = latest ? 'АКТУАЛЬНАЯ' : 'АРХИВ';
+      const arrow = document.createElement('em');
+      arrow.textContent = '↗';
+      meta.append(arrow);
+      row.append(icon, main, meta);
+      row.addEventListener('click', () => setDownload(release));
+      container.append(row);
+    };
+
+    const renderMinecraftVersion = () => {
+      const available = releases
+        .filter(release => release.minecraft === selectedMinecraft)
+        .sort((a, b) => Number(b.version) - Number(a.version));
+      const [latest, ...older] = available;
+      releaseList.replaceChildren();
+      archiveList.replaceChildren();
+      archiveList.hidden = true;
+      archiveToggle?.setAttribute('aria-expanded', 'false');
+      if (archiveToggle?.querySelector('span')) archiveToggle.querySelector('span').textContent = '▸';
+      versionButtons.forEach(button => {
+        const active = button.dataset.minecraftVersion === selectedMinecraft;
+        button.setAttribute('aria-pressed', String(active));
+        button.classList.toggle('active', active);
       });
-    }
+      if (versionStamp) versionStamp.textContent = `JAVA ${selectedMinecraft} · FABRIC`;
+      if (!latest) {
+        releaseList.innerHTML = '<p class="release-empty">Для Minecraft 1.21.11 версии мода пока не добавлены.</p>';
+        if (archiveCount) archiveCount.textContent = '0 версий';
+        if (archiveToggle) archiveToggle.disabled = true;
+        setDownload(null);
+        if (note) note.textContent = 'Загрузки для Minecraft 1.21.11 появятся здесь, когда будут добавлены файлы.';
+        return;
+      }
+      renderRelease(latest, releaseList, true);
+      older.forEach(release => renderRelease(release, archiveList, false));
+      if (archiveCount) archiveCount.textContent = `${older.length} ${older.length === 1 ? 'старая версия' : 'старых версий'}`;
+      if (archiveToggle) archiveToggle.disabled = older.length === 0;
+      setDownload(latest);
+    };
+
+    versionButtons.forEach(button => button.addEventListener('click', () => {
+      selectedMinecraft = button.dataset.minecraftVersion;
+      renderMinecraftVersion();
+    }));
+    archiveToggle?.addEventListener('click', () => {
+      const expanded = archiveToggle.getAttribute('aria-expanded') !== 'true';
+      archiveToggle.setAttribute('aria-expanded', String(expanded));
+      archiveList.hidden = !expanded;
+      archiveToggle.querySelector('span').textContent = expanded ? '▾' : '▸';
+    });
+    renderMinecraftVersion();
   }
 
   pageCleanup = () => cleanups.forEach(cleanup => cleanup());
