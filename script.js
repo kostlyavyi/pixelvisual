@@ -3,7 +3,8 @@ const tabList = document.querySelector('.tabs');
 
 // A gentle pointer response gives the pixel landscape a little depth on desktop.
 const heroVisual = document.querySelector('.hero-visual');
-if (heroVisual && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+if (heroVisual) {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const particleCanvas = document.createElement('canvas');
   particleCanvas.className = 'particle-canvas';
   particleCanvas.setAttribute('aria-hidden', 'true');
@@ -27,8 +28,8 @@ if (heroVisual && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
     particles = Array.from({length: count}, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      radius: Math.random() * 1.9 + .7,
-      alpha: Math.random() * .4 + .48,
+      radius: Math.random() * 2.5 + .9,
+      alpha: Math.random() * .35 + .58,
       speed: Math.random() * .34 + .08,
       phase: Math.random() * Math.PI * 2,
       glow: Math.random() > .7
@@ -62,14 +63,14 @@ if (heroVisual && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
         }
       }
     }
-    if (!document.hidden) frame = requestAnimationFrame(drawParticles);
+    if (!reduceMotion && !document.hidden) frame = requestAnimationFrame(drawParticles);
   };
   const startParticles = () => { if (!frame) frame = requestAnimationFrame(drawParticles); };
   const stopParticles = () => { cancelAnimationFrame(frame); frame = 0; };
   resizeParticles(); startParticles();
-  new ResizeObserver(resizeParticles).observe(heroVisual);
+  new ResizeObserver(() => { resizeParticles(); if (reduceMotion) drawParticles(); }).observe(heroVisual);
   document.addEventListener('visibilitychange', () => document.hidden ? stopParticles() : startParticles());
-  heroVisual.addEventListener('pointermove', event => {
+  if (!reduceMotion) heroVisual.addEventListener('pointermove', event => {
     if (event.pointerType === 'touch') return;
     const bounds = heroVisual.getBoundingClientRect();
     const x = (event.clientX - bounds.left) / bounds.width - .5;
@@ -77,7 +78,7 @@ if (heroVisual && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
     heroVisual.style.setProperty('--pointer-x', `${x * 8}px`);
     heroVisual.style.setProperty('--pointer-y', `${y * 6}px`);
   });
-  heroVisual.addEventListener('pointerleave', () => {
+  if (!reduceMotion) heroVisual.addEventListener('pointerleave', () => {
     heroVisual.style.setProperty('--pointer-x', '0px');
     heroVisual.style.setProperty('--pointer-y', '0px');
   });
