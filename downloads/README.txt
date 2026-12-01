@@ -1,7 +1,9 @@
-Добавляй сюда архивы релизов с именами из каталога в script.js:
+Minecraft Java Edition 1.21.4 · Fabric
 
-PixelVisual-1.0.jar
-PixelVisual-0.9.jar
-PixelVisual-0.8.jar
+Релизы PixelVisual:
 
-Чтобы добавить релиз, внеси его версию и имя файла в массив releases в script.js.
+Pixel-1.2.jar — последняя версия
+Pixel-1.1.jar
+Pixel-1.0.jar
+
+В архиве есть загрузки для Minecraft 1.21.4. Файлы для Minecraft 1.21.11 будут добавлены позже.
