@@ -23,15 +23,15 @@ if (heroVisual && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
     particleCanvas.style.width = `${width}px`;
     particleCanvas.style.height = `${height}px`;
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    const count = Math.min(150, Math.round(width * height / 3300));
+    const count = Math.min(220, Math.max(90, Math.round(width * height / 900)));
     particles = Array.from({length: count}, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      radius: Math.random() * 1.8 + .5,
-      alpha: Math.random() * .55 + .14,
+      radius: Math.random() * 1.9 + .7,
+      alpha: Math.random() * .4 + .48,
       speed: Math.random() * .34 + .08,
       phase: Math.random() * Math.PI * 2,
-      glow: Math.random() > .86
+      glow: Math.random() > .7
     }));
   };
   const drawParticles = () => {
@@ -45,7 +45,7 @@ if (heroVisual && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
       ctx.beginPath();
       ctx.fillStyle = `rgba(242,242,255,${twinkle})`;
       ctx.shadowColor = p.glow ? `rgba(240,240,255,${twinkle})` : 'transparent';
-      ctx.shadowBlur = p.glow ? 13 : 0;
+      ctx.shadowBlur = p.glow ? 20 : 0;
       ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
       ctx.fill();
     });
@@ -55,8 +55,8 @@ if (heroVisual && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
         const a = particles[i], b = particles[j];
         const dx = a.x - b.x, dy = a.y - b.y;
         const distance = Math.sqrt(dx * dx + dy * dy);
-        if (distance < 68) {
-          ctx.strokeStyle = `rgba(235,235,245,${(1 - distance / 68) * .11})`;
+        if (distance < 82) {
+          ctx.strokeStyle = `rgba(235,235,245,${(1 - distance / 82) * .18})`;
           ctx.lineWidth = .6;
           ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
         }
