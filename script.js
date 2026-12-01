@@ -1,6 +1,23 @@
 const menuToggle = document.querySelector('.menu-toggle');
 const tabList = document.querySelector('.tabs');
 
+// A gentle pointer response gives the pixel landscape a little depth on desktop.
+const heroVisual = document.querySelector('.hero-visual');
+if (heroVisual && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  heroVisual.addEventListener('pointermove', event => {
+    if (event.pointerType === 'touch') return;
+    const bounds = heroVisual.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - .5;
+    const y = (event.clientY - bounds.top) / bounds.height - .5;
+    heroVisual.style.setProperty('--pointer-x', `${x * 8}px`);
+    heroVisual.style.setProperty('--pointer-y', `${y * 6}px`);
+  });
+  heroVisual.addEventListener('pointerleave', () => {
+    heroVisual.style.setProperty('--pointer-x', '0px');
+    heroVisual.style.setProperty('--pointer-y', '0px');
+  });
+}
+
 menuToggle?.addEventListener('click', () => {
   const expanded = menuToggle.getAttribute('aria-expanded') !== 'true';
   menuToggle.setAttribute('aria-expanded', String(expanded));
@@ -63,3 +80,4 @@ if (releaseList) {
     archiveToggle.querySelector('span').textContent = expanded ? '▾' : '▸';
   });
 }
+
