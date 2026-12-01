@@ -15,16 +15,22 @@ document.querySelectorAll('.tabs a').forEach(link => link.addEventListener('clic
 const releaseList = document.querySelector('#releaseList');
 if (releaseList) {
   // Добавляй сюда релизы сверху вниз и клади .jar по указанному пути в папку downloads.
-  const releases = [
-    { version: '1.0', date: 'Последняя версия', game: 'Minecraft 1.20.1 · Forge', file: 'downloads/PixelVisual-1.0.jar', latest: true },
-    { version: '0.9', date: 'Архивный релиз', game: 'Minecraft 1.20.1 · Forge', file: 'downloads/PixelVisual-0.9.jar' },
-    { version: '0.8', date: 'Архивный релиз', game: 'Minecraft 1.20.1 · Forge', file: 'downloads/PixelVisual-0.8.jar' }
-  ];
+  const releases = [];
   const archiveList = document.querySelector('#archiveList');
   const archiveToggle = document.querySelector('#archiveToggle');
   const archiveCount = document.querySelector('#archiveCount');
   const note = document.querySelector('#downloadNote');
   const downloadButton = document.querySelector('#downloadButton');
+  if (releases.length === 0) {
+    releaseList.innerHTML = '<p class="release-empty">Загруженных версий пока нет.</p>';
+    archiveCount.textContent = '0 версий';
+    archiveToggle.disabled = true;
+    downloadButton.removeAttribute('href');
+    downloadButton.setAttribute('aria-disabled', 'true');
+    downloadButton.classList.add('is-disabled');
+    note.textContent = 'Добавь архив мода в папку downloads, чтобы включить загрузку.';
+    return;
+  }
   let selected = releases[0];
 
   function renderRelease(release, container) {
