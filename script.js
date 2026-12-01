@@ -4,6 +4,71 @@ const tabList = document.querySelector('.tabs');
 // A gentle pointer response gives the pixel landscape a little depth on desktop.
 const heroVisual = document.querySelector('.hero-visual');
 if (heroVisual && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const particleCanvas = document.createElement('canvas');
+  particleCanvas.className = 'particle-canvas';
+  particleCanvas.setAttribute('aria-hidden', 'true');
+  heroVisual.prepend(particleCanvas);
+  const ctx = particleCanvas.getContext('2d');
+  let particles = [];
+  let frame = 0;
+  let width = 0;
+  let height = 0;
+  const resizeParticles = () => {
+    const bounds = heroVisual.getBoundingClientRect();
+    const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+    width = bounds.width;
+    height = bounds.height;
+    particleCanvas.width = Math.round(width * ratio);
+    particleCanvas.height = Math.round(height * ratio);
+    particleCanvas.style.width = `${width}px`;
+    particleCanvas.style.height = `${height}px`;
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    const count = Math.min(150, Math.round(width * height / 3300));
+    particles = Array.from({length: count}, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      radius: Math.random() * 1.8 + .5,
+      alpha: Math.random() * .55 + .14,
+      speed: Math.random() * .34 + .08,
+      phase: Math.random() * Math.PI * 2,
+      glow: Math.random() > .86
+    }));
+  };
+  const drawParticles = () => {
+    frame = 0;
+    ctx.clearRect(0, 0, width, height);
+    const time = performance.now() / 1000;
+    particles.forEach(p => {
+      p.y -= p.speed;
+      if (p.y < -4) { p.y = height + 4; p.x = Math.random() * width; }
+      const twinkle = p.alpha * (.65 + Math.sin(time * 1.7 + p.phase) * .35);
+      ctx.beginPath();
+      ctx.fillStyle = `rgba(242,242,255,${twinkle})`;
+      ctx.shadowColor = p.glow ? `rgba(240,240,255,${twinkle})` : 'transparent';
+      ctx.shadowBlur = p.glow ? 13 : 0;
+      ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.shadowBlur = 0;
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const a = particles[i], b = particles[j];
+        const dx = a.x - b.x, dy = a.y - b.y;
+        const distance = Math.sqrt(dx * dx + dy * dy);
+        if (distance < 68) {
+          ctx.strokeStyle = `rgba(235,235,245,${(1 - distance / 68) * .11})`;
+          ctx.lineWidth = .6;
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        }
+      }
+    }
+    if (!document.hidden) frame = requestAnimationFrame(drawParticles);
+  };
+  const startParticles = () => { if (!frame) frame = requestAnimationFrame(drawParticles); };
+  const stopParticles = () => { cancelAnimationFrame(frame); frame = 0; };
+  resizeParticles(); startParticles();
+  new ResizeObserver(resizeParticles).observe(heroVisual);
+  document.addEventListener('visibilitychange', () => document.hidden ? stopParticles() : startParticles());
   heroVisual.addEventListener('pointermove', event => {
     if (event.pointerType === 'touch') return;
     const bounds = heroVisual.getBoundingClientRect();
