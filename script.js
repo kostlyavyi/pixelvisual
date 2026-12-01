@@ -12,78 +12,69 @@ document.querySelectorAll('.tabs a').forEach(link => link.addEventListener('clic
   menuToggle?.setAttribute('aria-expanded', 'false');
 }));
 
-// Ambient monochrome dust: animated on motion-friendly devices, still on reduced motion.
+// One lightweight carousel per page. Only the current and next screenshots load initially.
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const particleSurfaces = document.querySelectorAll('.particle-surface');
-particleSurfaces.forEach(surface => {
-  const canvas = document.createElement('canvas');
-  canvas.className = 'particle-canvas';
-  canvas.setAttribute('aria-hidden', 'true');
-  surface.prepend(canvas);
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-  let particles = [];
-  let raf = 0;
-  let width = 0;
-  let height = 0;
+document.querySelectorAll('[data-carousel]').forEach(carousel => {
+  const images = [...carousel.querySelectorAll('.carousel-image')];
+  const pips = [...carousel.querySelectorAll('.carousel-pips button')];
+  const count = carousel.querySelector('.carousel-count');
+  const interval = Number(carousel.dataset.interval) || 8000;
+  let active = Math.max(0, images.findIndex(image => image.classList.contains('is-active')));
+  let timer = 0;
+  let busy = false;
 
-  const resize = () => {
-    const bounds = surface.getBoundingClientRect();
-    const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
-    width = bounds.width;
-    height = bounds.height;
-    canvas.width = Math.max(1, Math.round(width * ratio));
-    canvas.height = Math.max(1, Math.round(height * ratio));
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    const amount = Math.min(160, Math.max(48, Math.round(width * height / 1550)));
-    particles = Array.from({length: amount}, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      radius: Math.random() * 1.7 + .65,
-      alpha: Math.random() * .32 + .26,
-      speed: Math.random() * .27 + .06,
-      phase: Math.random() * Math.PI * 2,
-      glow: Math.random() > .73
-    }));
-  };
-
-  const draw = () => {
-    raf = 0;
-    ctx.clearRect(0, 0, width, height);
-    const time = performance.now() / 1000;
-    particles.forEach(p => {
-      if (!reduceMotion) p.y -= p.speed;
-      if (p.y < -3) { p.y = height + 3; p.x = Math.random() * width; }
-      const alpha = p.alpha * (reduceMotion ? 1 : .7 + Math.sin(time * 1.4 + p.phase) * .3);
-      ctx.beginPath();
-      ctx.fillStyle = `rgba(255,255,255,${alpha})`;
-      ctx.shadowColor = p.glow ? `rgba(255,255,255,${alpha})` : 'transparent';
-      ctx.shadowBlur = p.glow ? 12 : 0;
-      ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-      ctx.fill();
+  const updateControls = () => {
+    pips.forEach((pip, index) => {
+      if (index === active) pip.setAttribute('aria-current', 'true');
+      else pip.removeAttribute('aria-current');
     });
-    ctx.shadowBlur = 0;
-    for (let i = 0; i < particles.length; i++) {
-      for (let j = i + 1; j < particles.length; j++) {
-        const a = particles[i], b = particles[j];
-        const dx = a.x - b.x, dy = a.y - b.y;
-        const distance = Math.hypot(dx, dy);
-        if (distance < 65) {
-          ctx.strokeStyle = `rgba(245,245,250,${(1 - distance / 65) * .09})`;
-          ctx.lineWidth = .55;
-          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-        }
-      }
-    }
-    if (!reduceMotion && !document.hidden) raf = requestAnimationFrame(draw);
+    if (count) count.textContent = `${String(active + 1).padStart(2, '0')} / ${String(images.length).padStart(2, '0')}`;
   };
 
-  const start = () => { if (!raf) raf = requestAnimationFrame(draw); };
-  const stop = () => { cancelAnimationFrame(raf); raf = 0; };
-  resize();
-  start();
-  new ResizeObserver(() => { resize(); if (reduceMotion) draw(); }).observe(surface);
-  document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+  const loadImage = image => new Promise((resolve, reject) => {
+    if (image.complete && image.naturalWidth) { resolve(); return; }
+    if (image.dataset.src) {
+      image.src = image.dataset.src;
+      delete image.dataset.src;
+    }
+    if (image.complete && image.naturalWidth) { resolve(); return; }
+    image.addEventListener('load', resolve, {once:true});
+    image.addEventListener('error', reject, {once:true});
+  });
+
+  const show = async next => {
+    if (busy || !images.length) return;
+    busy = true;
+    const nextIndex = (next + images.length) % images.length;
+    try {
+      await loadImage(images[nextIndex]);
+      images[active].classList.remove('is-active');
+      active = nextIndex;
+      images[active].classList.add('is-active');
+      updateControls();
+      const following = images[(active + 1) % images.length];
+      if (following.dataset.src) loadImage(following).catch(() => {});
+    } catch { /* Keep the current frame visible if an image is unavailable. */ }
+    busy = false;
+  };
+
+  const stopTimer = () => { clearInterval(timer); timer = 0; };
+  const startTimer = () => {
+    stopTimer();
+    if (!reduceMotion && !document.hidden && images.length > 1) timer = setInterval(() => show(active + 1), interval);
+  };
+
+  updateControls();
+  if (images.length > 1) loadImage(images[(active + 1) % images.length]).catch(() => {});
+  carousel.querySelector('.carousel-prev')?.addEventListener('click', () => { show(active - 1); startTimer(); });
+  carousel.querySelector('.carousel-next')?.addEventListener('click', () => { show(active + 1); startTimer(); });
+  pips.forEach((pip, index) => pip.addEventListener('click', () => { show(index); startTimer(); }));
+  carousel.addEventListener('mouseenter', stopTimer);
+  carousel.addEventListener('mouseleave', startTimer);
+  carousel.addEventListener('focusin', stopTimer);
+  carousel.addEventListener('focusout', event => { if (!carousel.contains(event.relatedTarget)) startTimer(); });
+  document.addEventListener('visibilitychange', () => document.hidden ? stopTimer() : startTimer());
+  startTimer();
 });
 
 const releaseList = document.querySelector('#releaseList');
