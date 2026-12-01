@@ -6,3 +6,59 @@
 @media(max-width:650px){.download-box{min-height:0}.release-card{min-height:57px}.release-main small{font-size:8px}.release-meta{font-size:7px}.download-button{width:100%;justify-content:center;margin-top:9px}}
 .tab,.header-download,.primary-button,.quiet-button{text-decoration:none}.tab{cursor:pointer}.header-download{display:inline-flex;align-items:center;white-space:nowrap}.header-download.active{color:var(--white);border-color:#8d8d86;background:#ffffff0a}.install-next{margin-top:30px}
 .release-empty{max-width:475px;border:1px dashed #41413c;padding:17px 12px;margin:0;color:#85857f;font:10px var(--mono)}.archive-toggle:disabled{opacity:.55;cursor:not-allowed}.download-button.is-disabled{opacity:.45;cursor:not-allowed;pointer-events:none;box-shadow:none;transform:none}
+
+/* PixelVisual motion and interaction polish */
+:root{--ease-out:cubic-bezier(.16,1,.3,1);--glow:#e8e8e20d}
+html{scroll-behavior:smooth}
+.page-shell{position:relative;isolation:isolate;overflow:hidden;animation:shell-in .75s var(--ease-out) both}
+.page-shell:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.28;background-image:radial-gradient(#d8d8d10d 1px,transparent 1px);background-size:5px 5px;mask-image:linear-gradient(135deg,#000 0%,transparent 42%)}
+@keyframes shell-in{from{opacity:0;transform:translateY(12px) scale(.992);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+.brand-mark{transition:transform .45s var(--ease-out),filter .3s}
+.brand:hover .brand-mark{transform:rotate(45deg) scale(1.12);filter:drop-shadow(0 0 9px #eee8)}
+.tab{transition:color .22s ease,transform .25s var(--ease-out)}
+.tab:hover{transform:translateY(-2px)}
+.tab.active:after{animation:tab-in .32s var(--ease-out) both;box-shadow:0 0 10px #eee6}
+@keyframes tab-in{from{transform:scaleX(.3);opacity:0}to{transform:scaleX(1);opacity:1}}
+.header-download,.primary-button{position:relative;overflow:hidden;transition:background .24s,color .24s,transform .24s var(--ease-out),box-shadow .24s,border-color .24s}
+.header-download:before,.primary-button:before{content:"";position:absolute;inset:-20% auto -20% -45%;width:35%;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,#fff5,transparent);transition:left .55s var(--ease-out)}
+.header-download:hover:before,.primary-button:hover:before{left:125%}
+.header-download:hover{transform:translateY(-2px);border-color:#aaa;box-shadow:0 7px 22px #0008}
+.primary-button:hover{transform:translateY(-3px);box-shadow:5px 6px 0 #696965,0 12px 35px #0005}
+.primary-button:active,.header-download:active{transform:translateY(0) scale(.98);box-shadow:none}
+.quiet-button{transition:color .2s,transform .2s var(--ease-out)}
+.quiet-button:hover{transform:translateX(4px)}
+.tab:focus-visible,.header-download:focus-visible,.primary-button:focus-visible,.quiet-button:focus-visible,.release-card:focus-visible,.archive-toggle:focus-visible,.menu-toggle:focus-visible{outline:2px solid #eee;outline-offset:4px}
+.hero-copy>*{animation:copy-in .65s var(--ease-out) both}
+.hero-copy>.kicker{animation-delay:.08s}.hero-copy>h1{animation-delay:.15s}.hero-copy>.lead{animation-delay:.22s}.hero-copy>.hero-actions{animation-delay:.29s}.hero-copy>.compat{animation-delay:.36s}
+@keyframes copy-in{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:none}}
+.hero-visual{box-shadow:0 18px 50px #0003;transition:border-color .4s,box-shadow .4s;animation:visual-in .95s .1s var(--ease-out) both}
+.hero-visual:hover{border-color:#77776f;box-shadow:0 24px 60px #0006}
+@keyframes visual-in{from{opacity:0;transform:translateY(15px) scale(.985)}to{opacity:1;transform:none}}
+.moon{animation:moon-float 7s ease-in-out infinite;translate:calc(var(--pointer-x,0px)*-.65) calc(var(--pointer-y,0px)*-.65);box-shadow:0 0 0 7px #ffffff0c,0 0 35px #fff2}
+.hill-back{translate:calc(var(--pointer-x,0px)*-.35) calc(var(--pointer-y,0px)*-.25)}
+.hill-front{translate:calc(var(--pointer-x,0px)*.45) calc(var(--pointer-y,0px)*.3)}
+@keyframes moon-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.pixel-cloud{animation:cloud-drift 18s ease-in-out infinite alternate}
+.cloud-b{animation-duration:23s;animation-direction:alternate-reverse}
+@keyframes cloud-drift{from{translate:-9px 0}to{translate:12px 0}}
+.voxel{animation:voxel-bob 3.7s ease-in-out infinite;filter:drop-shadow(0 5px 3px #0005)}
+.voxel-two{animation-delay:-1.1s}.voxel-three{animation-delay:-2.3s}
+@keyframes voxel-bob{0%,100%{translate:0 0}50%{translate:0 -4px}}
+.visual-cross{animation:cross-blink 3s steps(2,end) infinite}
+@keyframes cross-blink{50%{opacity:.28}}
+.hero-footer{animation:copy-in .6s .4s var(--ease-out) both}
+.panel-heading{animation:copy-in .55s var(--ease-out) both}
+.spec-list>div,.install-list article{transition:padding .25s var(--ease-out),background .25s}
+.spec-list>div:hover,.install-list article:hover{padding-left:10px;padding-right:8px;background:#ffffff06}
+.release-card{transition:transform .22s var(--ease-out),border-color .2s,background .2s,box-shadow .2s}
+.release-card:hover{transform:translateX(4px);box-shadow:0 5px 18px #0004}
+.download-art .large-pixel-mark{animation:mark-hover 5s ease-in-out infinite;transition:filter .3s}
+.download-art:hover .large-pixel-mark{filter:drop-shadow(10px 10px 0 #111) drop-shadow(0 0 18px #eee4)}
+@keyframes mark-hover{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
+.art-grid{animation:grid-drift 22s linear infinite}
+@keyframes grid-drift{to{background-position:28px 28px}}
+.footer-status i{box-shadow:0 0 0 0 #aaa8;animation:status-pulse 2.6s ease-out infinite}
+@keyframes status-pulse{70%{box-shadow:0 0 0 6px transparent}100%{box-shadow:0 0 0 0 transparent}}
+@media(max-width:650px){.header-download:hover,.primary-button:hover{transform:translateY(-2px)}.page-shell{overflow:clip}}
+@media(prefers-reduced-motion:reduce){.page-shell,.hero-copy>*,.hero-visual,.hero-footer,.panel-heading,.moon,.pixel-cloud,.voxel,.visual-cross,.download-art .large-pixel-mark,.art-grid,.footer-status i{animation:none!important}}
+
