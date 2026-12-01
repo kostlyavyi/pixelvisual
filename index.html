@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#111110">
-  <meta name="description" content="PixelVisual — загрузки и информация о моде для Minecraft.">
-  <title>PixelVisual — моды для Minecraft</title>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#080809">
+  <meta name="description" content="PixelVisual — чёрно-белый пиксельный стиль для Minecraft. Java Edition 1.20.1, Forge.">
+  <title>PixelVisual — Три шага. И готово.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
-  <div class="page-shell">
+  <div class="page-shell page-home">
     <header class="topbar">
       <a class="brand" href="index.html" aria-label="PixelVisual — главная"><span class="brand-mark"><i></i><i></i><i></i><i></i></span><span>PIXEL<span>VISUAL</span></span></a>
       <nav class="tabs" aria-label="Разделы сайта">
@@ -17,34 +17,50 @@
         <a class="tab" href="about.html"><span>02</span> О моде</a>
         <a class="tab" href="install.html"><span>03</span> Установка</a>
       </nav>
-      <a class="header-download" href="download.html">Скачать <span>↗</span></a>
+      <a class="header-download" href="download.html">Скачать <span>→</span></a>
       <button class="menu-toggle" aria-label="Открыть разделы" aria-expanded="false"><i></i><i></i></button>
     </header>
 
     <main class="main-view">
-      <section class="panel active" id="panel-home" role="tabpanel" aria-labelledby="tab-home" data-panel="home">
+      <section class="home-hero">
         <div class="hero-copy">
-          <div class="kicker"><span class="status-dot"></span> НЕОФИЦИАЛЬНЫЙ ПРОЕКТ ДЛЯ MINECRAFT</div>
-          <h1>ИГРА.<br><span>В ДРУГОМ</span><br>СВЕТЕ<span class="period">.</span></h1>
-          <p class="lead">Знакомый мир. Новое настроение.<br>Попробуй Minecraft по-своему.</p>
-          <div class="hero-actions"><a class="primary-button" href="download.html"><span class="pixel-arrow">↓</span> Скачать мод</a><a class="quiet-button" href="about.html">О проекте <span>↗</span></a></div>
-          <div class="compat"><span class="compat-square"></span> JAVA EDITION <b>/</b> 1.20.1 <b>/</b> FORGE</div>
+          <div class="kicker"><span class="status-dot"></span> PIXELVISUAL <span class="kicker-divider">/</span> ДЛЯ MINECRAFT</div>
+          <h1>ТРИ ШАГА.<br><span>И ГОТОВО.</span></h1>
+          <p class="lead">Чёрно-белый пиксельный стиль для Minecraft Java Edition. Установка мода — в три коротких шага.</p>
+          <div class="hero-actions"><a class="primary-button" href="download.html"><span class="pixel-arrow">↓</span> Скачать мод <span class="button-arrow">→</span></a><a class="secondary-button" href="about.html">Узнать больше <span>↗</span></a></div>
+          <div class="feature-pills"><span><i class="pill-icon">▦</i> Java Edition</span><span><i class="pill-icon">◈</i> Версия 1.20.1</span><span><i class="pill-icon">✣</i> Forge</span></div>
         </div>
-        <div class="hero-visual" aria-label="Пиксельный ландшафт Minecraft в монохромном стиле">
-          <div class="visual-top"><span>PIXELVISUAL — FIELD NOTES</span><span>№ 001</span></div>
-          <div class="moon"></div><div class="pixel-cloud cloud-a"></div><div class="pixel-cloud cloud-b"></div>
-          <div class="landscape"><div class="hill hill-back"></div><div class="hill hill-front"></div><div class="ground"></div><div class="voxel voxel-one"></div><div class="voxel voxel-two"></div><div class="voxel voxel-three"></div></div>
-          <div class="visual-cross">+</div><div class="visual-bottom"><span>НОВАЯ АТМОСФЕРА</span><span>64° 08′ 12″ N</span></div>
-          <div class="frame-corner corner-a"></div><div class="frame-corner corner-b"></div>
+
+        <div class="hero-art particle-surface" aria-label="Светящийся пиксельный куб в монохромном мире">
+          <div class="art-stars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="art-haze"></div><div class="art-cloud cloud-one"></div><div class="art-cloud cloud-two"></div>
+          <div class="cube-orbit orbit-a"></div><div class="cube-orbit orbit-b"></div>
+          <svg class="hero-cube" viewBox="0 0 360 360" role="img" aria-label="Пиксельный трёхмерный блок">
+            <defs>
+              <linearGradient id="topFace" x2=".8" y2="1"><stop stop-color="#f6f6f6"/><stop offset="1" stop-color="#96969c"/></linearGradient>
+              <linearGradient id="leftFace" x2="1" y2=".8"><stop stop-color="#d5d5d7"/><stop offset="1" stop-color="#626268"/></linearGradient>
+              <linearGradient id="rightFace" x2=".2" y2="1"><stop stop-color="#a8a8ad"/><stop offset="1" stop-color="#39393e"/></linearGradient>
+              <pattern id="pixels" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#ffffff" opacity=".22"/><rect x="14" y="14" width="14" height="14" fill="#111114" opacity=".2"/><rect x="14" width="14" height="14" fill="#fff" opacity=".08"/></pattern>
+              <filter id="cubeShadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter>
+            </defs>
+            <ellipse cx="185" cy="308" rx="128" ry="25" fill="#fff" opacity=".12" filter="url(#cubeShadow)"/>
+            <polygon points="180,40 318,112 180,184 42,112" fill="url(#topFace)"/>
+            <polygon points="42,112 180,184 180,328 42,254" fill="url(#leftFace)"/>
+            <polygon points="318,112 180,184 180,328 318,254" fill="url(#rightFace)"/>
+            <g opacity=".8"><polygon points="180,40 318,112 180,184 42,112" fill="url(#pixels)"/><polygon points="42,112 180,184 180,328 42,254" fill="url(#pixels)"/><polygon points="318,112 180,184 180,328 318,254" fill="url(#pixels)"/></g>
+            <path d="M42 112 180 184 318 112M180 184v144" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2"/>
+          </svg>
+          <div class="art-orbit"></div><div class="art-chip chip-one"></div><div class="art-chip chip-two"></div><div class="art-chip chip-three"></div>
+          <div class="art-caption"><span>PIXELVISUAL / BLOCK 001</span><span>01 — 03</span></div>
+          <div class="art-floor"></div>
         </div>
-        <div class="hero-footer"><span>МИНИМУМ ШУМА — МАКСИМУМ МИРА</span><span>ПРОКРУТКА НЕ НУЖНА <b>↓</b></span></div>
+
+        <div class="home-bottom"><span class="bottom-index">PV <b>—</b> 001</span><div class="bottom-benefits"><span><b>01</b> Java Edition</span><span><b>02</b> Forge</span><span><b>03</b> 1.20.1</span></div><a href="install.html">Как установить <span>↓</span></a></div>
       </section>
-
     </main>
-
     <footer class="site-footer"><a href="index.html">PIXELVISUAL<span> © 2026</span></a><span>НЕОФИЦИАЛЬНЫЙ ПРОЕКТ · НЕ СВЯЗАН С MOJANG AB</span><span class="footer-status"><i></i> JAVA · FORGE</span></footer>
   </div>
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>
 
