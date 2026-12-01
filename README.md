@@ -1,6 +1,8 @@
 # PixelVisual
 
-Static black and white pixel-style website for a Minecraft mod.\n\nCurrent compatibility information on the site: Minecraft Java Edition 1.21.4 with Fabric.
+Static black and white pixel-style website for a Minecraft mod.
+
+Current compatibility information on the site: Minecraft Java Edition 1.21.4 with Fabric.
 
 Website: https://kostlyavyi.github.io/pixelvisual/
 
