@@ -86,7 +86,7 @@ body{background:radial-gradient(ellipse at 50% 4%,#242428 0%,#111114 40%,#09090b
 .quiet-button{border-radius:12px;padding:12px 14px}.quiet-button:hover{background:#ffffff0b}
 .compat{border:1px solid #ffffff0e;border-radius:999px;background:#ffffff05;width:fit-content;padding:10px 14px}
 .hero-visual{height:min(450px,51vh);min-height:340px;border-radius:24px;border:1px solid #ffffff24;background:radial-gradient(ellipse at 50% 100%,#77778233 0%,transparent 60%),linear-gradient(160deg,#29292e 0%,#222226 46%,#121215 100%);box-shadow:0 30px 75px #0009,0 1px 0 #ffffff18 inset}
-.particle-canvas{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.82}
+.particle-canvas{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:1}
 .hero-visual:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 38%,#fff1,transparent 48%),linear-gradient(120deg,#fff06,transparent 35%,transparent 72%,#fff05)}
 .hero-visual:after{z-index:2;background:linear-gradient(transparent 55%,#101013e8)}
 .visual-top,.visual-bottom{left:24px;right:24px;color:#d4d4db;letter-spacing:1px}
