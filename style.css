@@ -22,6 +22,9 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:4px}
 .page-home .home-hero h1{font-family:var(--sans);font-size:clamp(48px,6.1vw,88px);font-weight:800;line-height:1.02;letter-spacing:-.04em;word-spacing:.08em;text-wrap:balance;color:#fafafa;text-shadow:0 6px 34px #fff2}
 .page-home .home-hero h1 span{color:#aeb0b7}
 @media(max-width:720px){.page-home .home-hero h1{font-size:clamp(42px,10vw,66px);line-height:1.04;letter-spacing:-.04em;word-spacing:.08em}}
+.page-about .about-screen h1,.page-install .install-copy h1,.page-download .showcase-copy h1{font-family:var(--sans);font-size:clamp(50px,6vw,86px);font-weight:800;line-height:1.04;letter-spacing:-.04em;word-spacing:.08em;text-wrap:balance;color:#fafafa;text-shadow:0 6px 34px #fff2}
+.page-about .about-screen h1 span,.page-install .install-copy h1 span,.page-download .showcase-copy h1 span{color:#aeb0b7}
+@media(max-width:720px){.page-about .about-screen h1,.page-install .install-copy h1,.page-download .showcase-copy h1{font-size:clamp(42px,10vw,66px);line-height:1.04;letter-spacing:-.04em;word-spacing:.08em}}
 .hero-art>.art-stars,.hero-art>.art-haze,.hero-art>.art-cloud,.hero-art>.cube-orbit,.hero-art>.hero-cube,.hero-art>.art-orbit,.hero-art>.art-chip,.hero-art>.art-floor{display:none!important}
 .hero-art{background:#101114}
 .hero-art>.art-caption{display:none!important}
