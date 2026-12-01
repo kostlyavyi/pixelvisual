@@ -201,7 +201,7 @@ async function navigateTo(page, { push = true } = {}) {
   pendingNavigation?.abort();
   pendingNavigation = new AbortController();
   try {
-    const response = await fetch(new URL(`${page}.html`, `${location.origin}${siteRoot}`), { signal: pendingNavigation.signal });
+    const response = await fetch(new URL(`${page}.html`, `${location.origin}${siteRoot}`), { cache: 'no-store', signal: pendingNavigation.signal });
     if (!response.ok) throw new Error(`Page request failed: ${response.status}`);
     const html = await response.text();
     const nextDocument = new DOMParser().parseFromString(html, 'text/html');
