@@ -47,7 +47,7 @@
   {
     "id": "ClickGUI",
     "name": "ClickGUI",
-    "description": "GPU ClickGUI and visual settings",
+    "description": "Графический интерфейс ClickGUI и его визуальные настройки.",
     "category": "INTERFACE",
     "settings": [
       {
@@ -99,7 +99,7 @@
   {
     "id": "HealthIndicator",
     "name": "HealthIndicator",
-    "description": "Health of the entity under your crosshair",
+    "description": "Показывает здоровье существа под прицелом.",
     "category": "INTERFACE",
     "settings": [
       {
@@ -152,7 +152,7 @@
   {
     "id": "HUDEditor",
     "name": "HUD Editor",
-    "description": "HUD editor in chat: drag elements, grid, snapping, overall scale",
+    "description": "Редактор HUD в чате: перемещение элементов, сетка, привязка и общий масштаб.",
     "category": "INTERFACE",
     "settings": [
       {
@@ -204,7 +204,7 @@
   {
     "id": "LowHP",
     "name": "LowHP",
-    "description": "Screen vignette when health is low",
+    "description": "Затемняет края экрана при низком уровне здоровья.",
     "category": "INTERFACE",
     "settings": [
       {
@@ -246,7 +246,7 @@
   {
     "id": "ItemReplacer",
     "name": "Item Replacer",
-    "description": "Client-side sword and mace models",
+    "description": "Клиентские модели мечей и булав.",
     "category": "ITEM_REPLACER",
     "settings": [
       {
@@ -269,7 +269,7 @@
   {
     "id": "SoundControl",
     "name": "SoundControl",
-    "description": "Individual volume for intrusive game sounds",
+    "description": "Отдельная настройка громкости навязчивых игровых звуков.",
     "category": "SOUNDS",
     "settings": [
       {
@@ -349,7 +349,7 @@
   {
     "id": "AspectRatio",
     "name": "AspectRatio",
-    "description": "Custom image aspect ratio",
+    "description": "Настройка соотношения сторон изображения.",
     "category": "UTILS",
     "settings": [
       {
@@ -378,21 +378,21 @@
   {
     "id": "AutoJoin",
     "name": "AutoJoin",
-    "description": "Record hotbar use and menu clicks to join a world",
+    "description": "Записывает использование хотбара и нажатия в меню для входа в мир.",
     "category": "UTILS",
     "settings": []
   },
   {
     "id": "AutoSprint",
     "name": "AutoSprint",
-    "description": "Automatically sprint while moving forward",
+    "description": "Автоматически включает бег при движении вперёд.",
     "category": "UTILS",
     "settings": []
   },
   {
     "id": "CameraSettings",
     "name": "CameraSettings",
-    "description": "Smooth camera zoom",
+    "description": "Плавное приближение камеры.",
     "category": "UTILS",
     "settings": [
       {
@@ -413,21 +413,21 @@
   {
     "id": "ChatFix",
     "name": "ChatFix",
-    "description": "Corrects commands typed with the Russian keyboard layout",
+    "description": "Исправляет команды, набранные русской раскладкой клавиатуры.",
     "category": "UTILS",
     "settings": []
   },
   {
     "id": "ClickPearl",
     "name": "ClickPearl",
-    "description": "Throw an ender pearl from the hotbar using a key",
+    "description": "Бросает жемчуг Края из хотбара по нажатию клавиши.",
     "category": "UTILS",
     "settings": []
   },
   {
     "id": "ClientSounds",
     "name": "ClientSounds",
-    "description": "Client toggle sounds",
+    "description": "Звуки включения и выключения функций клиента.",
     "category": "UTILS",
     "settings": [
       {
@@ -449,21 +449,21 @@
   {
     "id": "DeathCoords",
     "name": "DeathCoords",
-    "description": "Copyable coordinates of your last death",
+    "description": "Позволяет скопировать координаты последней смерти.",
     "category": "UTILS",
     "settings": []
   },
   {
     "id": "ElytraSwap",
     "name": "ElytraSwap",
-    "description": "Swap elytra and chestplate without opening the inventory",
+    "description": "Меняет элитры и нагрудник местами без открытия инвентаря.",
     "category": "UTILS",
     "settings": []
   },
   {
     "id": "Emotes",
     "name": "Emotes",
-    "description": "Emote wheel on top of Emotecraft",
+    "description": "Колесо эмоций на основе Emotecraft.",
     "category": "UTILS",
     "settings": [
       {
@@ -481,14 +481,14 @@
   {
     "id": "FastExp",
     "name": "FastExp",
-    "description": "Remove vanilla experience bottle use delay",
+    "description": "Убирает стандартную задержку использования пузырьков опыта.",
     "category": "UTILS",
     "settings": []
   },
   {
     "id": "HubSwap",
     "name": "HubSwap",
-    "description": "Quick switch between HolyWorld lite anarchies: /an N",
+    "description": "Быстрый переход по лайт-анархиям HolyWorld: /an N.",
     "category": "UTILS",
     "settings": [
       {
@@ -501,7 +501,7 @@
   {
     "id": "InvManager",
     "name": "InvManager",
-    "description": "Save inventory presets and arrange items step by step",
+    "description": "Сохраняет сборки инвентаря и помогает раскладывать предметы по шагам.",
     "category": "UTILS",
     "settings": [
       {
@@ -517,7 +517,7 @@
   {
     "id": "ItemScroller",
     "name": "ItemScroller",
-    "description": "Move or drop hovered stacks while holding Shift",
+    "description": "Перемещает или выбрасывает предметы под курсором при зажатом Shift.",
     "category": "UTILS",
     "settings": [
       {
@@ -533,14 +533,14 @@
   {
     "id": "KBindManager",
     "name": "KBindManager",
-    "description": "Visual keyboard and mouse bindings for modules and commands",
+    "description": "Показывает клавиши и кнопки мыши, назначенные функциям и командам.",
     "category": "UTILS",
     "settings": []
   },
   {
     "id": "KODEK",
     "name": "KODEK",
-    "description": "Ride a pitbike or stunt scooter",
+    "description": "Позволяет кататься на питбайке или stunt-самокате.",
     "category": "UTILS",
     "settings": [
       {
@@ -645,7 +645,7 @@
   {
     "id": "MaceHelper",
     "name": "MaceHelper",
-    "description": "Shows mace attack readiness in the hand, slots and local chat",
+    "description": "Показывает готовность атаки булавой в руке, слотах и локальном чате.",
     "category": "UTILS",
     "settings": [
       {
@@ -668,7 +668,7 @@
   {
     "id": "Optimization",
     "name": "Optimization",
-    "description": "Raises FPS: entity/particle/block-entity culling, distance, clouds",
+    "description": "Повышает FPS за счёт отсечения сущностей, частиц и блок-сущностей, настройки дальности и облаков.",
     "category": "UTILS",
     "settings": [
       {
@@ -701,7 +701,7 @@
   {
     "id": "RenderOpt",
     "name": "Render Opt",
-    "description": "Render LOD and cache controls; adapted features by Zako (LGPL-3.0)",
+    "description": "Настройки LOD-рендера и кэша; адаптированные функции Zako (LGPL-3.0).",
     "category": "UTILS",
     "settings": [
       {
@@ -773,14 +773,14 @@
   {
     "id": "ShulkerPreview",
     "name": "ShulkerPreview",
-    "description": "Shift to preview a shulker; Ctrl to pin it",
+    "description": "Зажми Shift, чтобы посмотреть содержимое шалкера, и Ctrl, чтобы закрепить окно.",
     "category": "UTILS",
     "settings": []
   },
   {
     "id": "Windows",
     "name": "Windows",
-    "description": "Interactive 3D windows with apps and a browser",
+    "description": "Интерактивные 3D-окна с приложениями и браузером.",
     "category": "UTILS",
     "settings": [
       {
@@ -814,7 +814,7 @@
   {
     "id": "Ambience",
     "name": "Ambience",
-    "description": "Custom world time, fog and clouds",
+    "description": "Настраивает время суток, туман и облака в мире.",
     "category": "VISUALS",
     "settings": [
       {
@@ -930,7 +930,7 @@
   {
     "id": "Animations",
     "name": "Animations",
-    "description": "Smooth inventory, chat, player-list and perspective transitions",
+    "description": "Плавные переходы в инвентаре, чате, списке игроков и при смене перспективы.",
     "category": "VISUALS",
     "settings": [
       {
@@ -972,14 +972,14 @@
   {
     "id": "ArrowNames",
     "name": "ArrowNames",
-    "description": "Shows custom names of fired arrows",
+    "description": "Показывает заданные названия выпущенных стрел.",
     "category": "VISUALS",
     "settings": []
   },
   {
     "id": "Atmosphere",
     "name": "Atmosphere",
-    "description": "Atmosphere: snow, haze, lighting and airborne particles",
+    "description": "Добавляет атмосферные эффекты: снег, дымку, освещение и частицы в воздухе.",
     "category": "VISUALS",
     "settings": [
       {
@@ -1097,7 +1097,7 @@
   {
     "id": "Backcomets",
     "name": "Back comets",
-    "description": "Three rotating comets behind your back",
+    "description": "Три вращающиеся кометы за спиной персонажа.",
     "category": "VISUALS",
     "settings": [
       {
@@ -1146,7 +1146,7 @@
   {
     "id": "BetterMinecraft",
     "name": "Better Minecraft",
-    "description": "World colors and smoother vanilla controls",
+    "description": "Настраивает цвета мира и делает стандартное управление плавнее.",
     "category": "VISUALS",
     "settings": [
       {
@@ -1198,7 +1198,7 @@
   {
     "id": "BlockOverlay",
     "name": "Block Overlay",
-    "description": "Plasma highlight for the block under the crosshair",
+    "description": "Плазменная подсветка блока под прицелом.",
     "category": "VISUALS",
     "settings": [
       {
@@ -1260,7 +1260,7 @@
   {
     "id": "ChinaHat",
     "name": "ChinaHat",
-    "description": "Standard hat and coloured reflective glass",
+    "description": "Классическая шляпа и цветное отражающее стекло.",
     "category": "VISUALS",
     "settings": [
       {
@@ -1311,7 +1311,7 @@
   {
     "id": "CustomCrosshair",
     "name": "Custom Crosshair",
-    "description": "Draw your own crosshair",
+    "description": "Позволяет создать собственный прицел.",
     "category": "VISUALS",
     "settings": [
       {
@@ -1351,7 +1351,7 @@
   {
     "id": "CustomHitbox",
     "name": "Custom Hitbox",
-    "description": "Custom visual player hitboxes",
+    "description": "Настраивает отображаемые хитбоксы игроков и их заливку.",
     "category": "VISUALS",
     "settings": [
       {
@@ -1398,14 +1398,14 @@
   {
     "id": "FreeLook",
     "name": "FreeLook",
-    "description": "Rotate the camera without changing the player's direction",
+    "description": "Позволяет вращать камеру, не меняя направление взгляда персонажа.",
     "category": "VISUALS",
     "settings": []
   },
   {
     "id": "FullBright",
     "name": "FullBright",
-    "description": "Adjusts world brightness without changing game settings",
+    "description": "Настраивает яркость мира без изменения игровых настроек.",
     "category": "VISUALS",
     "settings": [
       {
@@ -1421,7 +1421,7 @@
   {
     "id": "HitColor",
     "name": "HitColor",
-    "description": "Colors the target and its armor after your hit",
+    "description": "Подсвечивает цель и её броню после попадания.",
     "category": "VISUALS",
     "settings": [
       {
@@ -1445,7 +1445,7 @@
   {
     "id": "HitSounds",
     "name": "HitSounds",
-    "description": "Sounds when hitting living entities",
+    "description": "Воспроизводит звуки при попадании по живым существам.",
     "category": "VISUALS",
     "settings": [
       {
@@ -1482,7 +1482,7 @@
   {
     "id": "ItemPhysics",
     "name": "ItemPhysics",
-    "description": "Dropped item orientation and motion",
+    "description": "Меняет положение и движение выброшенных предметов.",
     "category": "VISUALS",
     "settings": [
       {
@@ -1510,7 +1510,7 @@
   {
     "id": "JumpCircles",
     "name": "JumpCircles",
-    "description": "Jump shockwave",
+    "description": "Создаёт ударную волну при прыжке.",
     "category": "VISUALS",
     "settings": [
       {
@@ -1564,7 +1564,7 @@
   {
     "id": "KillEffect",
     "name": "KillEffect",
-    "description": "Local cinematic after defeating a target",
+    "description": "Показывает локальную кинематографичную сцену после победы над целью.",
     "category": "VISUALS",
     "settings": [
       {
@@ -1691,7 +1691,7 @@
   {
     "id": "MaceEffect",
     "name": "Mace Effect",
-    "description": "Ground effects for mace smash attacks",
+    "description": "Добавляет эффекты на земле при ударе булавой.",
     "category": "VISUALS",
     "settings": [
       {
@@ -1725,7 +1725,7 @@
   {
     "id": "NoRender",
     "name": "NoRender",
-    "description": "Hides selected visual effects",
+    "description": "Скрывает выбранные визуальные эффекты.",
     "category": "VISUALS",
     "settings": [
       {
@@ -1763,14 +1763,14 @@
   {
     "id": "Punchy",
     "name": "Punchy",
-    "description": "Modern first-person animations",
+    "description": "Современные анимации от первого лица.",
     "category": "VISUALS",
     "settings": []
   },
   {
     "id": "SafeNameTag",
     "name": "SafeNameTag",
-    "description": "Keep your nametag visible in F5 and FreeLook",
+    "description": "Сохраняет видимость ника в режимах F5 и FreeLook.",
     "category": "VISUALS",
     "settings": [
       {
@@ -1787,14 +1787,14 @@
   {
     "id": "Saturation",
     "name": "Saturation",
-    "description": "Shows saturation over the hunger bar, like AppleSkin",
+    "description": "Показывает насыщенность поверх полоски голода, как AppleSkin.",
     "category": "VISUALS",
     "settings": []
   },
   {
     "id": "ShaderESP",
     "name": "ShaderESP",
-    "description": "Outline and liquid glass for visible players",
+    "description": "Добавляет контур и эффект жидкого стекла для видимых игроков.",
     "category": "VISUALS",
     "settings": [
       {
@@ -1875,7 +1875,7 @@
   {
     "id": "ShaderHands",
     "name": "ShaderHands",
-    "description": "Shader effects for first-person hands",
+    "description": "Применяет шейдерные эффекты к рукам от первого лица.",
     "category": "VISUALS",
     "settings": [
       {
@@ -1955,7 +1955,7 @@
   {
     "id": "Shahed",
     "name": "Shahed",
-    "description": "Custom cinematic drone arrival and blast",
+    "description": "Добавляет кинематографичный пролёт и взрыв дрона.",
     "category": "VISUALS",
     "settings": [
       {
@@ -2029,7 +2029,7 @@
   {
     "id": "SkyShader",
     "name": "SkyShader",
-    "description": "Procedural GPU sky ambience",
+    "description": "Создаёт процедурную атмосферу неба с помощью GPU.",
     "category": "VISUALS",
     "settings": [
       {
@@ -2092,7 +2092,7 @@
   {
     "id": "SwingAnimations",
     "name": "SwingAnimations",
-    "description": "Custom first-person hand swing animations",
+    "description": "Настраивает анимации взмаха руки от первого лица.",
     "category": "VISUALS",
     "settings": [
       {
@@ -2147,7 +2147,7 @@
   {
     "id": "TargetESP",
     "name": "TargetESP",
-    "description": "Visual effect on the current target",
+    "description": "Добавляет визуальный эффект для текущей цели.",
     "category": "VISUALS",
     "settings": [
       {
@@ -2247,7 +2247,7 @@
   {
     "id": "TNTPreview",
     "name": "TNTPreview",
-    "description": "Shows nearby TNT names, timers and type colors",
+    "description": "Показывает названия, таймеры и цвет типа ближайшего TNT.",
     "category": "VISUALS",
     "settings": [
       {
@@ -2268,7 +2268,7 @@
   {
     "id": "Trails",
     "name": "Trails",
-    "description": "Soft luminous wisps orbiting your body and flowing behind you",
+    "description": "Мягкие светящиеся частицы вращаются вокруг персонажа и тянутся за ним.",
     "category": "VISUALS",
     "settings": [
       {
@@ -2309,14 +2309,14 @@
   {
     "id": "Trajectory",
     "name": "Trajectory",
-    "description": "Shows the predicted impact point of throws and shots",
+    "description": "Показывает предполагаемое место падения брошенного предмета или снаряда.",
     "category": "VISUALS",
     "settings": []
   },
   {
     "id": "ViewModel",
     "name": "ViewModel",
-    "description": "First-person hand placement and mouse editor",
+    "description": "Настройка положения рук от первого лица и редактор мышью.",
     "category": "VISUALS",
     "settings": [
       {
