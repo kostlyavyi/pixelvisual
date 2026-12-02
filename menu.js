@@ -48,5 +48,5 @@ document.addEventListener("change",e=>{if(e.target.matches("[data-choice]")&&act
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDrawer();if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("#module-search").focus()}});
 $("#module-search").addEventListener("input",e=>{q=e.target.value;render()});
 $("#profile-select").addEventListener("change",e=>{s.profile=e.target.value;s.profiles[s.profile]=s.profiles[s.profile]||fresh();closeDrawer();render();save()});
-fetch("assets/mod-menu-data.json").then(r=>{if(!r.ok)throw Error("load");return r.json()}).then(d=>{mods=Array.isArray(d)?d.sort((a,b)=>a.name.localeCompare(b.name,"ru")):[];render()}).catch(()=>{$("#category-view").innerHTML='<div class="menu-empty"><span>НЕ УДАЛОСЬ ЗАГРУЗИТЬ МЕНЮ</span>Перезагрузи страницу и попробуй снова.</div>'});
+fetch("mod-menu-data.json").then(r=>{if(!r.ok)throw Error("load");return r.json()}).then(d=>{mods=Array.isArray(d)?d.sort((a,b)=>a.name.localeCompare(b.name,"ru")):[];render()}).catch(()=>{$("#category-view").innerHTML='<div class="menu-empty"><span>НЕ УДАЛОСЬ ЗАГРУЗИТЬ МЕНЮ</span>Перезагрузи страницу и попробуй снова.</div>'});
 })();
