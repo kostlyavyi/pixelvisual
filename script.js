@@ -1,4 +1,4 @@
-const pageFiles = { 'index.html': 'index', 'about.html': 'about', 'install.html': 'install', 'download.html': 'download' };
+const pageFiles = { 'index.html': 'index', 'about.html': 'about', 'install.html': 'install', 'download.html': 'download', 'menu.html': 'menu' };
 const pageNames = Object.keys(pageFiles);
 const pathName = window.location.pathname;
 const initialFile = pageNames.find(file => pathName.endsWith(`/${file}`)) || 'index.html';
@@ -209,6 +209,7 @@ async function navigateTo(page, { push = true } = {}) {
     const currentShell = document.querySelector('.page-shell');
     if (!nextShell || !currentShell) throw new Error('Page layout is unavailable');
 
+    window.pixelVisualMenuAbort?.abort();
     currentShell.replaceWith(nextShell);
     document.title = nextDocument.title;
     const nextDescription = nextDocument.querySelector('meta[name="description"]')?.content;
@@ -219,6 +220,13 @@ async function navigateTo(page, { push = true } = {}) {
     else history.replaceState({ pixelVisualPage: page }, '', siteRoot);
     window.scrollTo({ top: 0, behavior: 'auto' });
     mountPage();
+    const menuRuntime = nextDocument.querySelector('script[src*="menu.js"]');
+    if (page === 'menu' && menuRuntime) {
+      const runtime = document.createElement('script');
+      runtime.src = menuRuntime.getAttribute('src');
+      runtime.dataset.pixelvisualRuntime = 'menu';
+      document.body.append(runtime);
+    }
   } catch (error) {
     if (error.name !== 'AbortError') window.location.href = new URL(`${page}.html`, `${location.origin}${siteRoot}`);
   }
@@ -240,4 +248,3 @@ window.addEventListener('popstate', event => {
 });
 
 mountPage();
-
