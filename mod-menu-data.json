@@ -1,0 +1,2333 @@
+[
+  {
+    "id": "GoPlayHelper",
+    "name": "Helper",
+    "description": "Быстро использует предметы GoPlay и показывает их область действия",
+    "category": "GOPLAY",
+    "settings": [
+      {
+        "name": "Показывать радиус действия",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Показывать контур трапки",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Предпросмотр Пласта",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Толщина контура",
+        "type": "number",
+        "value": 1.7,
+        "min": 0.7,
+        "max": 4.0,
+        "step": 0.1
+      }
+    ]
+  },
+  {
+    "id": "GoPlayClaims",
+    "name": "Privacy Boundary",
+    "description": "Показывает границы приватов на сервере GoPlay",
+    "category": "GOPLAY",
+    "settings": []
+  },
+  {
+    "id": "SphereSwap",
+    "name": "Sphere Swap",
+    "description": "Меняет выбранную сферу во второй руке через инвентарь GoPlay",
+    "category": "GOPLAY",
+    "settings": []
+  },
+  {
+    "id": "ClickGUI",
+    "name": "ClickGUI",
+    "description": "GPU ClickGUI and visual settings",
+    "category": "INTERFACE",
+    "settings": [
+      {
+        "name": "Opening animation",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "3D projection",
+        "type": "boolean",
+        "value": false
+      },
+      {
+        "name": "GUI sounds",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "UI scale",
+        "type": "number",
+        "value": 100.0,
+        "min": 75.0,
+        "max": 150.0,
+        "step": 5.0
+      },
+      {
+        "name": "Animations",
+        "type": "choice",
+        "value": "Projection",
+        "options": [
+          "Projection",
+          "Smooth",
+          "Physics"
+        ]
+      },
+      {
+        "name": "Opening style",
+        "type": "choice",
+        "value": "Standard opening",
+        "options": [
+          "Standard opening",
+          "Cinematic opening",
+          "Glass shards",
+          "Random shards"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "HealthIndicator",
+    "name": "HealthIndicator",
+    "description": "Health of the entity under your crosshair",
+    "category": "INTERFACE",
+    "settings": [
+      {
+        "name": "Градиент по HP",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Синхронизация с темой",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Отступ от прицела",
+        "type": "number",
+        "value": 14.0,
+        "min": 4.0,
+        "max": 60.0,
+        "step": 1.0
+      },
+      {
+        "name": "Масштаб",
+        "type": "number",
+        "value": 1.0,
+        "min": 0.5,
+        "max": 2.0,
+        "step": 0.1
+      },
+      {
+        "name": "Стиль",
+        "type": "choice",
+        "value": "Бар + текст",
+        "options": [
+          "Бар + текст",
+          "Только бар",
+          "Только текст"
+        ]
+      },
+      {
+        "name": "Позиция",
+        "type": "choice",
+        "value": "Над целью",
+        "options": [
+          "Над целью",
+          "Под прицелом"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "HUDEditor",
+    "name": "HUD Editor",
+    "description": "HUD editor in chat: drag elements, grid, snapping, overall scale",
+    "category": "INTERFACE",
+    "settings": [
+      {
+        "name": "Grid",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Snap to grid",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Alignment lines",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Outline while dragging",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Scale",
+        "type": "number",
+        "value": 1.0,
+        "min": 0.5,
+        "max": 2.0,
+        "step": 0.05
+      },
+      {
+        "name": "Grid step",
+        "type": "number",
+        "value": 12.0,
+        "min": 4.0,
+        "max": 32.0,
+        "step": 1.0
+      },
+      {
+        "name": "Snap threshold",
+        "type": "number",
+        "value": 10.0,
+        "min": 2.0,
+        "max": 20.0,
+        "step": 1.0
+      }
+    ]
+  },
+  {
+    "id": "LowHP",
+    "name": "LowHP",
+    "description": "Screen vignette when health is low",
+    "category": "INTERFACE",
+    "settings": [
+      {
+        "name": "Pulse",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Theme color",
+        "type": "boolean",
+        "value": false
+      },
+      {
+        "name": "HP threshold",
+        "type": "number",
+        "value": 6.0,
+        "min": 1.0,
+        "max": 20.0,
+        "step": 1.0
+      },
+      {
+        "name": "Edge intensity",
+        "type": "number",
+        "value": 235.0,
+        "min": 50.0,
+        "max": 255.0,
+        "step": 5.0
+      },
+      {
+        "name": "Center fill",
+        "type": "number",
+        "value": 40.0,
+        "min": 0.0,
+        "max": 100.0,
+        "step": 5.0
+      }
+    ]
+  },
+  {
+    "id": "ItemReplacer",
+    "name": "Item Replacer",
+    "description": "Client-side sword and mace models",
+    "category": "ITEM_REPLACER",
+    "settings": [
+      {
+        "name": "Replace swords",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Replace maces",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Replace knives",
+        "type": "boolean",
+        "value": false
+      }
+    ]
+  },
+  {
+    "id": "SoundControl",
+    "name": "SoundControl",
+    "description": "Individual volume for intrusive game sounds",
+    "category": "SOUNDS",
+    "settings": [
+      {
+        "name": "Experience orbs",
+        "type": "number",
+        "value": 100.0,
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0
+      },
+      {
+        "name": "Experience bottles",
+        "type": "number",
+        "value": 100.0,
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0
+      },
+      {
+        "name": "Bottle breaking",
+        "type": "number",
+        "value": 100.0,
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0
+      },
+      {
+        "name": "Trident",
+        "type": "number",
+        "value": 100.0,
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0
+      },
+      {
+        "name": "Mace",
+        "type": "number",
+        "value": 100.0,
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0
+      },
+      {
+        "name": "Fireworks",
+        "type": "number",
+        "value": 100.0,
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0
+      },
+      {
+        "name": "Portals",
+        "type": "number",
+        "value": 100.0,
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0
+      },
+      {
+        "name": "Anvils",
+        "type": "number",
+        "value": 100.0,
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0
+      },
+      {
+        "name": "Elytra flight",
+        "type": "number",
+        "value": 100.0,
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0
+      }
+    ]
+  },
+  {
+    "id": "AspectRatio",
+    "name": "AspectRatio",
+    "description": "Custom image aspect ratio",
+    "category": "UTILS",
+    "settings": [
+      {
+        "name": "Aspect multiplier",
+        "type": "number",
+        "value": 1.0,
+        "min": 0.5,
+        "max": 2.5,
+        "step": 0.01
+      },
+      {
+        "name": "Aspect preset",
+        "type": "choice",
+        "value": "Custom",
+        "options": [
+          "Custom",
+          "16:9",
+          "16:10",
+          "4:3",
+          "21:9",
+          "1:1"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "AutoJoin",
+    "name": "AutoJoin",
+    "description": "Record hotbar use and menu clicks to join a world",
+    "category": "UTILS",
+    "settings": []
+  },
+  {
+    "id": "AutoSprint",
+    "name": "AutoSprint",
+    "description": "Automatically sprint while moving forward",
+    "category": "UTILS",
+    "settings": []
+  },
+  {
+    "id": "CameraSettings",
+    "name": "CameraSettings",
+    "description": "Smooth camera zoom",
+    "category": "UTILS",
+    "settings": [
+      {
+        "name": "Zoom",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Starting zoom",
+        "type": "number",
+        "value": 0.55,
+        "min": 0.2,
+        "max": 0.9,
+        "step": 0.01
+      }
+    ]
+  },
+  {
+    "id": "ChatFix",
+    "name": "ChatFix",
+    "description": "Corrects commands typed with the Russian keyboard layout",
+    "category": "UTILS",
+    "settings": []
+  },
+  {
+    "id": "ClickPearl",
+    "name": "ClickPearl",
+    "description": "Throw an ender pearl from the hotbar using a key",
+    "category": "UTILS",
+    "settings": []
+  },
+  {
+    "id": "ClientSounds",
+    "name": "ClientSounds",
+    "description": "Client toggle sounds",
+    "category": "UTILS",
+    "settings": [
+      {
+        "name": "Volume",
+        "type": "number",
+        "value": 80.0,
+        "min": 50.0,
+        "max": 100.0,
+        "step": 1.0
+      },
+      {
+        "name": "Sound",
+        "type": "choice",
+        "value": "First",
+        "options": []
+      }
+    ]
+  },
+  {
+    "id": "DeathCoords",
+    "name": "DeathCoords",
+    "description": "Copyable coordinates of your last death",
+    "category": "UTILS",
+    "settings": []
+  },
+  {
+    "id": "ElytraSwap",
+    "name": "ElytraSwap",
+    "description": "Swap elytra and chestplate without opening the inventory",
+    "category": "UTILS",
+    "settings": []
+  },
+  {
+    "id": "Emotes",
+    "name": "Emotes",
+    "description": "Emote wheel on top of Emotecraft",
+    "category": "UTILS",
+    "settings": [
+      {
+        "name": "Emotes",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Auto third person",
+        "type": "boolean",
+        "value": true
+      }
+    ]
+  },
+  {
+    "id": "FastExp",
+    "name": "FastExp",
+    "description": "Remove vanilla experience bottle use delay",
+    "category": "UTILS",
+    "settings": []
+  },
+  {
+    "id": "HubSwap",
+    "name": "HubSwap",
+    "description": "Quick switch between HolyWorld lite anarchies: /an N",
+    "category": "UTILS",
+    "settings": [
+      {
+        "name": "HUD status",
+        "type": "boolean",
+        "value": true
+      }
+    ]
+  },
+  {
+    "id": "InvManager",
+    "name": "InvManager",
+    "description": "Save inventory presets and arrange items step by step",
+    "category": "UTILS",
+    "settings": [
+      {
+        "name": "Arrange delay (ms)",
+        "type": "number",
+        "value": 100.0,
+        "min": 40.0,
+        "max": 500.0,
+        "step": 10.0
+      }
+    ]
+  },
+  {
+    "id": "ItemScroller",
+    "name": "ItemScroller",
+    "description": "Move or drop hovered stacks while holding Shift",
+    "category": "UTILS",
+    "settings": [
+      {
+        "name": "Scroll delay",
+        "type": "number",
+        "value": 50.0,
+        "min": 0.0,
+        "max": 200.0,
+        "step": 1.0
+      }
+    ]
+  },
+  {
+    "id": "KBindManager",
+    "name": "KBindManager",
+    "description": "Visual keyboard and mouse bindings for modules and commands",
+    "category": "UTILS",
+    "settings": []
+  },
+  {
+    "id": "KODEK",
+    "name": "KODEK",
+    "description": "Ride a pitbike or stunt scooter",
+    "category": "UTILS",
+    "settings": [
+      {
+        "name": "Speedometer",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Motor sound",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Particles",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Step assist",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "First-person model",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Pitbike speed (km/h)",
+        "type": "number",
+        "value": 72.0,
+        "min": 30.0,
+        "max": 180.0,
+        "step": 1.0
+      },
+      {
+        "name": "Scooter speed (km/h)",
+        "type": "number",
+        "value": 45.0,
+        "min": 20.0,
+        "max": 90.0,
+        "step": 1.0
+      },
+      {
+        "name": "Water boost",
+        "type": "number",
+        "value": 1.35,
+        "min": 1.0,
+        "max": 2.0,
+        "step": 0.05
+      },
+      {
+        "name": "Jump boost",
+        "type": "number",
+        "value": 1.25,
+        "min": 1.0,
+        "max": 2.0,
+        "step": 0.05
+      },
+      {
+        "name": "Camera height",
+        "type": "number",
+        "value": 0.55,
+        "min": 0.0,
+        "max": 1.2,
+        "step": 0.05
+      },
+      {
+        "name": "Vehicle",
+        "type": "choice",
+        "value": "Pitbike",
+        "options": [
+          "Pitbike",
+          "Scooter"
+        ]
+      },
+      {
+        "name": "Speedometer position",
+        "type": "choice",
+        "value": "Center",
+        "options": [
+          "Center",
+          "Right",
+          "Left"
+        ]
+      },
+      {
+        "name": "Livery",
+        "type": "choice",
+        "value": "Original",
+        "options": [
+          "Original",
+          "Orange",
+          "Blue",
+          "Red",
+          "Green",
+          "Cyan"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "MaceHelper",
+    "name": "MaceHelper",
+    "description": "Shows mace attack readiness in the hand, slots and local chat",
+    "category": "UTILS",
+    "settings": [
+      {
+        "name": "Mace charge message",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Mace hand highlight",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Mace slot highlight",
+        "type": "boolean",
+        "value": true
+      }
+    ]
+  },
+  {
+    "id": "Optimization",
+    "name": "Optimization",
+    "description": "Raises FPS: entity/particle/block-entity culling, distance, clouds",
+    "category": "UTILS",
+    "settings": [
+      {
+        "name": "Entity culling",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Render CPU scheduling",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Limit render distance",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Mode",
+        "type": "choice",
+        "value": "Medium",
+        "options": [
+          "Low",
+          "Medium",
+          "Ultra"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "RenderOpt",
+    "name": "Render Opt",
+    "description": "Render LOD and cache controls; adapted features by Zako (LGPL-3.0)",
+    "category": "UTILS",
+    "settings": [
+      {
+        "name": "Distant item stacks",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Distant mob layers",
+        "type": "boolean",
+        "value": false
+      },
+      {
+        "name": "Distant player layers",
+        "type": "boolean",
+        "value": false
+      },
+      {
+        "name": "Distant spawner models",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Particle light cache",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Text and hologram cache",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Block entity lookup cache",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Shared GPU frame fences",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Item LOD distance",
+        "type": "number",
+        "value": 24.0,
+        "min": 8.0,
+        "max": 128.0,
+        "step": 4.0
+      },
+      {
+        "name": "Layer LOD distance",
+        "type": "number",
+        "value": 48.0,
+        "min": 16.0,
+        "max": 192.0,
+        "step": 8.0
+      },
+      {
+        "name": "Spawner model distance",
+        "type": "number",
+        "value": 24.0,
+        "min": 8.0,
+        "max": 128.0,
+        "step": 4.0
+      }
+    ]
+  },
+  {
+    "id": "ShulkerPreview",
+    "name": "ShulkerPreview",
+    "description": "Shift to preview a shulker; Ctrl to pin it",
+    "category": "UTILS",
+    "settings": []
+  },
+  {
+    "id": "Windows",
+    "name": "Windows",
+    "description": "Interactive 3D windows with apps and a browser",
+    "category": "UTILS",
+    "settings": [
+      {
+        "name": "Snap to wall",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Close through walls",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Spawn distance",
+        "type": "number",
+        "value": 4.0,
+        "min": 1.5,
+        "max": 14.0,
+        "step": 0.1
+      },
+      {
+        "name": "Width",
+        "type": "number",
+        "value": 5.7,
+        "min": 0.4,
+        "max": 20.0,
+        "step": 0.01
+      }
+    ]
+  },
+  {
+    "id": "Ambience",
+    "name": "Ambience",
+    "description": "Custom world time, fog and clouds",
+    "category": "VISUALS",
+    "settings": [
+      {
+        "name": "Change time",
+        "type": "boolean",
+        "value": false
+      },
+      {
+        "name": "Custom fog",
+        "type": "boolean",
+        "value": false
+      },
+      {
+        "name": "Remove clouds",
+        "type": "boolean",
+        "value": false
+      },
+      {
+        "name": "Rain",
+        "type": "boolean",
+        "value": false
+      },
+      {
+        "name": "Wet world",
+        "type": "boolean",
+        "value": false
+      },
+      {
+        "name": "Time",
+        "type": "number",
+        "value": 17000.0,
+        "min": 0.0,
+        "max": 24000.0,
+        "step": 500.0
+      },
+      {
+        "name": "Fog distance",
+        "type": "number",
+        "value": 32.0,
+        "min": 2.0,
+        "max": 256.0,
+        "step": 1.0
+      },
+      {
+        "name": "Reflection",
+        "type": "number",
+        "value": 70.0,
+        "min": 0.0,
+        "max": 100.0,
+        "step": 5.0
+      },
+      {
+        "name": "Amount",
+        "type": "number",
+        "value": 60.0,
+        "min": 0.0,
+        "max": 100.0,
+        "step": 5.0
+      },
+      {
+        "name": "Particle density",
+        "type": "number",
+        "value": 100.0,
+        "min": 10.0,
+        "max": 200.0,
+        "step": 5.0
+      },
+      {
+        "name": "Snowflake density",
+        "type": "number",
+        "value": 125.0,
+        "min": 10.0,
+        "max": 200.0,
+        "step": 5.0
+      },
+      {
+        "name": "Particle opacity",
+        "type": "number",
+        "value": 45.0,
+        "min": 5.0,
+        "max": 100.0,
+        "step": 5.0
+      },
+      {
+        "name": "Splashes",
+        "type": "number",
+        "value": 60.0,
+        "min": 0.0,
+        "max": 100.0,
+        "step": 5.0
+      },
+      {
+        "name": "Weather mode",
+        "type": "choice",
+        "value": "Rain",
+        "options": [
+          "Rain",
+          "Winter"
+        ]
+      },
+      {
+        "name": "Quality",
+        "type": "choice",
+        "value": "Medium",
+        "options": [
+          "Low",
+          "Medium",
+          "High"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Animations",
+    "name": "Animations",
+    "description": "Smooth inventory, chat, player-list and perspective transitions",
+    "category": "VISUALS",
+    "settings": [
+      {
+        "name": "Inventory",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "TAB list",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Chat",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Hotbar",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Perspective change",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Direction",
+        "type": "choice",
+        "value": "Up",
+        "options": [
+          "Up",
+          "Right"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ArrowNames",
+    "name": "ArrowNames",
+    "description": "Shows custom names of fired arrows",
+    "category": "VISUALS",
+    "settings": []
+  },
+  {
+    "id": "Atmosphere",
+    "name": "Atmosphere",
+    "description": "Atmosphere: snow, haze, lighting and airborne particles",
+    "category": "VISUALS",
+    "settings": [
+      {
+        "name": "Atmosphere sounds",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Thunderstorm",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Atmosphere brightness",
+        "type": "number",
+        "value": 1.15,
+        "min": 0.5,
+        "max": 2.0,
+        "step": 0.05
+      },
+      {
+        "name": "Atmosphere glare",
+        "type": "number",
+        "value": 0.45,
+        "min": 0.0,
+        "max": 1.0,
+        "step": 0.05
+      },
+      {
+        "name": "Snow cover",
+        "type": "number",
+        "value": 1.0,
+        "min": 0.0,
+        "max": 1.0,
+        "step": 0.05
+      },
+      {
+        "name": "Snowfall",
+        "type": "number",
+        "value": 1.0,
+        "min": 0.0,
+        "max": 1.0,
+        "step": 0.05
+      },
+      {
+        "name": "Reflection",
+        "type": "number",
+        "value": 70.0,
+        "min": 0.0,
+        "max": 100.0,
+        "step": 5.0
+      },
+      {
+        "name": "Wet amount",
+        "type": "number",
+        "value": 60.0,
+        "min": 10.0,
+        "max": 100.0,
+        "step": 5.0
+      },
+      {
+        "name": "Particle density",
+        "type": "number",
+        "value": 100.0,
+        "min": 10.0,
+        "max": 200.0,
+        "step": 5.0
+      },
+      {
+        "name": "Particle opacity",
+        "type": "number",
+        "value": 45.0,
+        "min": 5.0,
+        "max": 100.0,
+        "step": 5.0
+      },
+      {
+        "name": "Splashes",
+        "type": "number",
+        "value": 60.0,
+        "min": 0.0,
+        "max": 100.0,
+        "step": 5.0
+      },
+      {
+        "name": "Lightning brightness",
+        "type": "number",
+        "value": 55.0,
+        "min": 0.0,
+        "max": 100.0,
+        "step": 5.0
+      },
+      {
+        "name": "Quality",
+        "type": "choice",
+        "value": "Medium",
+        "options": [
+          "Low",
+          "Medium",
+          "High"
+        ]
+      },
+      {
+        "name": "Wet quality",
+        "type": "choice",
+        "value": "Medium",
+        "options": [
+          "Low",
+          "Medium",
+          "High"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Backcomets",
+    "name": "Back comets",
+    "description": "Three rotating comets behind your back",
+    "category": "VISUALS",
+    "settings": [
+      {
+        "name": "Invoker size multiplier",
+        "type": "number",
+        "value": 1.0,
+        "min": 1.0,
+        "max": 10.0,
+        "step": 0.5
+      },
+      {
+        "name": "Comet radius",
+        "type": "number",
+        "value": 0.62,
+        "min": 0.3,
+        "max": 1.2,
+        "step": 0.05
+      },
+      {
+        "name": "Comet size",
+        "type": "number",
+        "value": 0.18,
+        "min": 0.1,
+        "max": 0.35,
+        "step": 0.01
+      },
+      {
+        "name": "Orbit time (s)",
+        "type": "number",
+        "value": 3.0,
+        "min": 1.0,
+        "max": 8.0,
+        "step": 0.25
+      },
+      {
+        "name": "Comet mode",
+        "type": "choice",
+        "value": "Invoker",
+        "options": [
+          "Drops",
+          "Invoker"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "BetterMinecraft",
+    "name": "Better Minecraft",
+    "description": "World colors and smoother vanilla controls",
+    "category": "VISUALS",
+    "settings": [
+      {
+        "name": "Color grading",
+        "type": "boolean",
+        "value": false
+      },
+      {
+        "name": "Smooth UI",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Smooth block placement",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Motion blur",
+        "type": "boolean",
+        "value": false
+      },
+      {
+        "name": "Saturation",
+        "type": "number",
+        "value": 1.2,
+        "min": 0.0,
+        "max": 2.0,
+        "step": 0.05
+      },
+      {
+        "name": "Contrast",
+        "type": "number",
+        "value": 1.0,
+        "min": 0.5,
+        "max": 1.5,
+        "step": 0.05
+      },
+      {
+        "name": "Blur strength",
+        "type": "number",
+        "value": 0.35,
+        "min": 0.05,
+        "max": 0.8,
+        "step": 0.05
+      }
+    ]
+  },
+  {
+    "id": "BlockOverlay",
+    "name": "Block Overlay",
+    "description": "Plasma highlight for the block under the crosshair",
+    "category": "VISUALS",
+    "settings": [
+      {
+        "name": "Outline",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Fill",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Plasma",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Color overlay",
+        "type": "boolean",
+        "value": false
+      },
+      {
+        "name": "Smooth transition",
+        "type": "boolean",
+        "value": false
+      },
+      {
+        "name": "Random colors",
+        "type": "boolean",
+        "value": false
+      },
+      {
+        "name": "Fill opacity",
+        "type": "number",
+        "value": 0.55,
+        "min": 0.05,
+        "max": 1.0,
+        "step": 0.05
+      },
+      {
+        "name": "Color overlay opacity",
+        "type": "number",
+        "value": 0.15,
+        "min": 0.0,
+        "max": 1.0,
+        "step": 0.05
+      },
+      {
+        "name": "Transition time",
+        "type": "number",
+        "value": 0.18,
+        "min": 0.05,
+        "max": 1.0,
+        "step": 0.05
+      }
+    ]
+  },
+  {
+    "id": "ChinaHat",
+    "name": "ChinaHat",
+    "description": "Standard hat and coloured reflective glass",
+    "category": "VISUALS",
+    "settings": [
+      {
+        "name": "Outline",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Theme color",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Height",
+        "type": "number",
+        "value": 0.3,
+        "min": 0.1,
+        "max": 1.0,
+        "step": 0.05
+      },
+      {
+        "name": "Opacity",
+        "type": "number",
+        "value": 0.5,
+        "min": 0.1,
+        "max": 1.0,
+        "step": 0.05
+      },
+      {
+        "name": "Radius",
+        "type": "number",
+        "value": 0.65,
+        "min": 0.2,
+        "max": 1.5,
+        "step": 0.01
+      },
+      {
+        "name": "Mode",
+        "type": "choice",
+        "value": "Standard",
+        "options": [
+          "Standard",
+          "Glass"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CustomCrosshair",
+    "name": "Custom Crosshair",
+    "description": "Draw your own crosshair",
+    "category": "VISUALS",
+    "settings": [
+      {
+        "name": "Crosshair pixel size",
+        "type": "number",
+        "value": 1.0,
+        "min": 1.0,
+        "max": 4.0,
+        "step": 1.0
+      },
+      {
+        "name": "Crosshair opacity",
+        "type": "number",
+        "value": 100.0,
+        "min": 5.0,
+        "max": 100.0,
+        "step": 5.0
+      },
+      {
+        "name": "Crosshair offset X",
+        "type": "number",
+        "value": 0.0,
+        "min": -30.0,
+        "max": 30.0,
+        "step": 1.0
+      },
+      {
+        "name": "Crosshair offset Y",
+        "type": "number",
+        "value": 0.0,
+        "min": -30.0,
+        "max": 30.0,
+        "step": 1.0
+      }
+    ]
+  },
+  {
+    "id": "CustomHitbox",
+    "name": "Custom Hitbox",
+    "description": "Custom visual player hitboxes",
+    "category": "VISUALS",
+    "settings": [
+      {
+        "name": "Theme color",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Outline",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Fill",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Hitbox line width",
+        "type": "number",
+        "value": 1.3,
+        "min": 0.7,
+        "max": 4.0,
+        "step": 0.1
+      },
+      {
+        "name": "Fill opacity",
+        "type": "number",
+        "value": 0.22,
+        "min": 0.0,
+        "max": 0.8,
+        "step": 0.01
+      },
+      {
+        "name": "Hitbox distance",
+        "type": "number",
+        "value": 48.0,
+        "min": 8.0,
+        "max": 128.0,
+        "step": 4.0
+      }
+    ]
+  },
+  {
+    "id": "FreeLook",
+    "name": "FreeLook",
+    "description": "Rotate the camera without changing the player's direction",
+    "category": "VISUALS",
+    "settings": []
+  },
+  {
+    "id": "FullBright",
+    "name": "FullBright",
+    "description": "Adjusts world brightness without changing game settings",
+    "category": "VISUALS",
+    "settings": [
+      {
+        "name": "Brightness",
+        "type": "number",
+        "value": 100.0,
+        "min": 0.0,
+        "max": 100.0,
+        "step": 5.0
+      }
+    ]
+  },
+  {
+    "id": "HitColor",
+    "name": "HitColor",
+    "description": "Colors the target and its armor after your hit",
+    "category": "VISUALS",
+    "settings": [
+      {
+        "name": "Transparency",
+        "type": "number",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 100.0,
+        "step": 5.0
+      },
+      {
+        "name": "Duration",
+        "type": "number",
+        "value": 400.0,
+        "min": 100.0,
+        "max": 1000.0,
+        "step": 25.0
+      }
+    ]
+  },
+  {
+    "id": "HitSounds",
+    "name": "HitSounds",
+    "description": "Sounds when hitting living entities",
+    "category": "VISUALS",
+    "settings": [
+      {
+        "name": "Only critical hits",
+        "type": "boolean",
+        "value": false
+      },
+      {
+        "name": "Volume",
+        "type": "number",
+        "value": 50.0,
+        "min": 5.0,
+        "max": 100.0,
+        "step": 1.0
+      },
+      {
+        "name": "Sound",
+        "type": "choice",
+        "value": "Bell",
+        "options": [
+          "Bell",
+          "UwU",
+          "Bonk",
+          "Bubble",
+          "Pop",
+          "Moan",
+          "Hit1",
+          "Hit2",
+          "Hit3"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ItemPhysics",
+    "name": "ItemPhysics",
+    "description": "Dropped item orientation and motion",
+    "category": "VISUALS",
+    "settings": [
+      {
+        "name": "Lay flat",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Random rotation",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Mode",
+        "type": "choice",
+        "value": "Physical",
+        "options": [
+          "Physical",
+          "2D",
+          "Simple"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "JumpCircles",
+    "name": "JumpCircles",
+    "description": "Jump shockwave",
+    "category": "VISUALS",
+    "settings": [
+      {
+        "name": "Line",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Effect duration (s)",
+        "type": "number",
+        "value": 2.8,
+        "min": 1.5,
+        "max": 4.5,
+        "step": 0.1
+      },
+      {
+        "name": "Filings animation speed",
+        "type": "number",
+        "value": 2.0,
+        "min": 1.0,
+        "max": 3.0,
+        "step": 0.1
+      },
+      {
+        "name": "Depth",
+        "type": "number",
+        "value": 1.0,
+        "min": 0.1,
+        "max": 4.0,
+        "step": 0.1
+      },
+      {
+        "name": "Diameter",
+        "type": "number",
+        "value": 1.5,
+        "min": 0.5,
+        "max": 6.0,
+        "step": 0.1
+      },
+      {
+        "name": "Mode",
+        "type": "choice",
+        "value": "Ripple",
+        "options": [
+          "Ripple",
+          "Magnetic filings"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "KillEffect",
+    "name": "KillEffect",
+    "description": "Local cinematic after defeating a target",
+    "category": "VISUALS",
+    "settings": [
+      {
+        "name": "Include mobs",
+        "type": "boolean",
+        "value": false
+      },
+      {
+        "name": "Name Tag",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Blood",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Sounds",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Firework sound",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Scene duration",
+        "type": "number",
+        "value": 4.2,
+        "min": 2.5,
+        "max": 7.0,
+        "step": 0.1
+      },
+      {
+        "name": "Duration (s)",
+        "type": "number",
+        "value": 2.5,
+        "min": 1.5,
+        "max": 4.0,
+        "step": 0.1
+      },
+      {
+        "name": "Departure distance",
+        "type": "number",
+        "value": 10.0,
+        "min": 3.0,
+        "max": 24.0,
+        "step": 1.0
+      },
+      {
+        "name": "Soul pickup duration",
+        "type": "number",
+        "value": 7.5,
+        "min": 4.0,
+        "max": 12.0,
+        "step": 0.2
+      },
+      {
+        "name": "Extraction duration",
+        "type": "number",
+        "value": 8.0,
+        "min": 6.0,
+        "max": 14.0,
+        "step": 0.25
+      },
+      {
+        "name": "Particle count",
+        "type": "number",
+        "value": 120.0,
+        "min": 20.0,
+        "max": 300.0,
+        "step": 5.0
+      },
+      {
+        "name": "Size",
+        "type": "number",
+        "value": 0.35,
+        "min": 0.1,
+        "max": 1.0,
+        "step": 0.05
+      },
+      {
+        "name": "Beam width",
+        "type": "number",
+        "value": 0.55,
+        "min": 0.15,
+        "max": 2.0,
+        "step": 0.05
+      },
+      {
+        "name": "Sound volume",
+        "type": "number",
+        "value": 80.0,
+        "min": 0.0,
+        "max": 100.0,
+        "step": 5.0
+      },
+      {
+        "name": "Mode",
+        "type": "choice",
+        "value": "Impale",
+        "options": [
+          "Impale",
+          "Bubbles",
+          "Lightning",
+          "Phantom",
+          "Minibus",
+          "Helicopter"
+        ]
+      },
+      {
+        "name": "Color",
+        "type": "choice",
+        "value": "Theme",
+        "options": [
+          "Theme",
+          "Custom"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "MaceEffect",
+    "name": "Mace Effect",
+    "description": "Ground effects for mace smash attacks",
+    "category": "VISUALS",
+    "settings": [
+      {
+        "name": "Effect radius",
+        "type": "number",
+        "value": 2.8,
+        "min": 1.0,
+        "max": 5.0,
+        "step": 0.1
+      },
+      {
+        "name": "Effect duration (s)",
+        "type": "number",
+        "value": 1.4,
+        "min": 0.6,
+        "max": 3.0,
+        "step": 0.1
+      },
+      {
+        "name": "Mode",
+        "type": "choice",
+        "value": "Shockwave",
+        "options": [
+          "Shockwave",
+          "Fracture",
+          "Energy bloom"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "NoRender",
+    "name": "NoRender",
+    "description": "Hides selected visual effects",
+    "category": "VISUALS",
+    "settings": [
+      {
+        "name": "Remove vignette",
+        "type": "boolean",
+        "value": false
+      },
+      {
+        "name": "Remove grass and flowers",
+        "type": "boolean",
+        "value": false
+      },
+      {
+        "name": "Remove screen fire",
+        "type": "boolean",
+        "value": false
+      },
+      {
+        "name": "Remove freezing overlay",
+        "type": "boolean",
+        "value": false
+      },
+      {
+        "name": "Remove fog",
+        "type": "boolean",
+        "value": false
+      },
+      {
+        "name": "Hand displacement",
+        "type": "boolean",
+        "value": false
+      }
+    ]
+  },
+  {
+    "id": "Punchy",
+    "name": "Punchy",
+    "description": "Modern first-person animations",
+    "category": "VISUALS",
+    "settings": []
+  },
+  {
+    "id": "SafeNameTag",
+    "name": "SafeNameTag",
+    "description": "Keep your nametag visible in F5 and FreeLook",
+    "category": "VISUALS",
+    "settings": [
+      {
+        "name": "Icon style",
+        "type": "choice",
+        "value": "Flat",
+        "options": [
+          "Flat",
+          "3D"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Saturation",
+    "name": "Saturation",
+    "description": "Shows saturation over the hunger bar, like AppleSkin",
+    "category": "VISUALS",
+    "settings": []
+  },
+  {
+    "id": "ShaderESP",
+    "name": "ShaderESP",
+    "description": "Outline and liquid glass for visible players",
+    "category": "VISUALS",
+    "settings": [
+      {
+        "name": "Glass impact",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Glow",
+        "type": "boolean",
+        "value": false
+      },
+      {
+        "name": "On self",
+        "type": "boolean",
+        "value": false
+      },
+      {
+        "name": "Tint strength",
+        "type": "number",
+        "value": 0.3,
+        "min": 0.0,
+        "max": 0.6,
+        "step": 0.05
+      },
+      {
+        "name": "Glass thickness",
+        "type": "number",
+        "value": 1.0,
+        "min": 0.3,
+        "max": 2.0,
+        "step": 0.05
+      },
+      {
+        "name": "Glass speed",
+        "type": "number",
+        "value": 1.0,
+        "min": 0.0,
+        "max": 2.0,
+        "step": 0.05
+      },
+      {
+        "name": "Inner waves",
+        "type": "number",
+        "value": 0.65,
+        "min": 0.0,
+        "max": 1.0,
+        "step": 0.05
+      },
+      {
+        "name": "Glow radius",
+        "type": "number",
+        "value": 1.0,
+        "min": 0.5,
+        "max": 3.0,
+        "step": 0.1
+      },
+      {
+        "name": "Mode",
+        "type": "choice",
+        "value": "Outline",
+        "options": [
+          "Outline",
+          "Glass"
+        ]
+      },
+      {
+        "name": "Color mode",
+        "type": "choice",
+        "value": "Theme",
+        "options": [
+          "Theme",
+          "Custom"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ShaderHands",
+    "name": "ShaderHands",
+    "description": "Shader effects for first-person hands",
+    "category": "VISUALS",
+    "settings": [
+      {
+        "name": "Item color",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Items only",
+        "type": "boolean",
+        "value": false
+      },
+      {
+        "name": "Theme color",
+        "type": "boolean",
+        "value": false
+      },
+      {
+        "name": "Glass thickness",
+        "type": "number",
+        "value": 1.0,
+        "min": 0.3,
+        "max": 2.0,
+        "step": 0.05
+      },
+      {
+        "name": "Tint strength",
+        "type": "number",
+        "value": 0.3,
+        "min": 0.0,
+        "max": 0.6,
+        "step": 0.05
+      },
+      {
+        "name": "Intensity",
+        "type": "number",
+        "value": 0.85,
+        "min": 0.1,
+        "max": 2.0,
+        "step": 0.05
+      },
+      {
+        "name": "Speed",
+        "type": "number",
+        "value": 1.0,
+        "min": 0.0,
+        "max": 2.0,
+        "step": 0.05
+      },
+      {
+        "name": "Trail",
+        "type": "number",
+        "value": 0.95,
+        "min": 0.1,
+        "max": 2.5,
+        "step": 0.05
+      },
+      {
+        "name": "Softness",
+        "type": "number",
+        "value": 0.65,
+        "min": 0.0,
+        "max": 2.0,
+        "step": 0.05
+      },
+      {
+        "name": "Mode",
+        "type": "choice",
+        "value": "Flame",
+        "options": [
+          "Flame",
+          "Glass"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Shahed",
+    "name": "Shahed",
+    "description": "Custom cinematic drone arrival and blast",
+    "category": "VISUALS",
+    "settings": [
+      {
+        "name": "Время подлёта (с)",
+        "type": "number",
+        "value": 2.0,
+        "min": 0.8,
+        "max": 4.0,
+        "step": 0.1
+      },
+      {
+        "name": "Высота захода",
+        "type": "number",
+        "value": 34.0,
+        "min": 16.0,
+        "max": 72.0,
+        "step": 1.0
+      },
+      {
+        "name": "Дальность появления",
+        "type": "number",
+        "value": 48.0,
+        "min": 16.0,
+        "max": 128.0,
+        "step": 2.0
+      },
+      {
+        "name": "Размер шахеда",
+        "type": "number",
+        "value": 1.8,
+        "min": 0.8,
+        "max": 3.0,
+        "step": 0.1
+      },
+      {
+        "name": "Размер взрыва",
+        "type": "number",
+        "value": 2.0,
+        "min": 0.8,
+        "max": 3.5,
+        "step": 0.1
+      },
+      {
+        "name": "Дальность тряски камеры",
+        "type": "number",
+        "value": 32.0,
+        "min": 4.0,
+        "max": 64.0,
+        "step": 1.0
+      },
+      {
+        "name": "Сила тряски камеры",
+        "type": "number",
+        "value": 1.0,
+        "min": 0.0,
+        "max": 2.0,
+        "step": 0.05
+      },
+      {
+        "name": "Цели",
+        "type": "choice",
+        "value": "Игроки",
+        "options": [
+          "Игроки",
+          "Мобы",
+          "Игроки и мобы"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "SkyShader",
+    "name": "SkyShader",
+    "description": "Procedural GPU sky ambience",
+    "category": "VISUALS",
+    "settings": [
+      {
+        "name": "Remove clouds",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Theme color",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Speed",
+        "type": "number",
+        "value": 1.0,
+        "min": 0.1,
+        "max": 5.0,
+        "step": 0.1
+      },
+      {
+        "name": "Scale",
+        "type": "number",
+        "value": 5.0,
+        "min": 1.0,
+        "max": 20.0,
+        "step": 0.5
+      },
+      {
+        "name": "Intensity",
+        "type": "number",
+        "value": 0.01,
+        "min": 0.001,
+        "max": 0.05,
+        "step": 0.001
+      },
+      {
+        "name": "Alpha",
+        "type": "number",
+        "value": 1.0,
+        "min": 0.3,
+        "max": 1.0,
+        "step": 0.05
+      },
+      {
+        "name": "Mode",
+        "type": "choice",
+        "value": "Space",
+        "options": [
+          "Space",
+          "Plasma",
+          "Summer",
+          "Aurora",
+          "Blackhole",
+          "Galaxy"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "SwingAnimations",
+    "name": "SwingAnimations",
+    "description": "Custom first-person hand swing animations",
+    "category": "VISUALS",
+    "settings": [
+      {
+        "name": "Only target",
+        "type": "boolean",
+        "value": false
+      },
+      {
+        "name": "Power",
+        "type": "number",
+        "value": 3.0,
+        "min": 0.0,
+        "max": 10.0,
+        "step": 0.1
+      },
+      {
+        "name": "Speed",
+        "type": "number",
+        "value": 7.0,
+        "min": 1.0,
+        "max": 10.0,
+        "step": 1.0
+      },
+      {
+        "name": "Angle",
+        "type": "number",
+        "value": 90.0,
+        "min": 0.0,
+        "max": 360.0,
+        "step": 1.0
+      },
+      {
+        "name": "Animation",
+        "type": "choice",
+        "value": "Smooth",
+        "options": [
+          "Smooth",
+          "Self",
+          "Self 2",
+          "Down",
+          "Forward",
+          "Touch",
+          "BlockHit",
+          "Pander",
+          "Overhead",
+          "Side Sweep",
+          "Vertical Down"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TargetESP",
+    "name": "TargetESP",
+    "description": "Visual effect on the current target",
+    "category": "VISUALS",
+    "settings": [
+      {
+        "name": "Scan edge",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Red on damage",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Theme color",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Katana speed",
+        "type": "number",
+        "value": 1.0,
+        "min": 0.3,
+        "max": 2.0,
+        "step": 0.05
+      },
+      {
+        "name": "Scan speed",
+        "type": "number",
+        "value": 1.0,
+        "min": 0.2,
+        "max": 2.0,
+        "step": 0.05
+      },
+      {
+        "name": "Scan trail",
+        "type": "number",
+        "value": 0.22,
+        "min": 0.08,
+        "max": 0.4,
+        "step": 0.01
+      },
+      {
+        "name": "Scan waves",
+        "type": "number",
+        "value": 0.65,
+        "min": 0.0,
+        "max": 1.0,
+        "step": 0.05
+      },
+      {
+        "name": "Ghost speed",
+        "type": "number",
+        "value": 1.0,
+        "min": 0.5,
+        "max": 2.0,
+        "step": 0.1
+      },
+      {
+        "name": "Ghost size",
+        "type": "number",
+        "value": 0.4,
+        "min": 0.1,
+        "max": 1.0,
+        "step": 0.05
+      },
+      {
+        "name": "Ring speed",
+        "type": "number",
+        "value": 1.0,
+        "min": 0.3,
+        "max": 3.0,
+        "step": 0.1
+      },
+      {
+        "name": "Ring radius",
+        "type": "number",
+        "value": 0.5,
+        "min": 0.3,
+        "max": 1.5,
+        "step": 0.05
+      },
+      {
+        "name": "Mode",
+        "type": "choice",
+        "value": "Crystals",
+        "options": [
+          "Crystals",
+          "Prizraki",
+          "Kolco",
+          "Lightning",
+          "Katanas",
+          "Scan"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TNTPreview",
+    "name": "TNTPreview",
+    "description": "Shows nearby TNT names, timers and type colors",
+    "category": "VISUALS",
+    "settings": [
+      {
+        "name": "Fuse estimate",
+        "type": "boolean",
+        "value": true
+      },
+      {
+        "name": "Distance",
+        "type": "number",
+        "value": 64.0,
+        "min": 16.0,
+        "max": 128.0,
+        "step": 1.0
+      }
+    ]
+  },
+  {
+    "id": "Trails",
+    "name": "Trails",
+    "description": "Soft luminous wisps orbiting your body and flowing behind you",
+    "category": "VISUALS",
+    "settings": [
+      {
+        "name": "Wisp width",
+        "type": "number",
+        "value": 0.11,
+        "min": 0.01,
+        "max": 0.5,
+        "step": 0.005
+      },
+      {
+        "name": "Flow count",
+        "type": "number",
+        "value": 8.0,
+        "min": 1.0,
+        "max": 8.0,
+        "step": 1.0
+      },
+      {
+        "name": "Wisp lifetime",
+        "type": "number",
+        "value": 1.25,
+        "min": 0.25,
+        "max": 2.5,
+        "step": 0.05
+      },
+      {
+        "name": "Color",
+        "type": "choice",
+        "value": "Reference",
+        "options": [
+          "Reference",
+          "Custom"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Trajectory",
+    "name": "Trajectory",
+    "description": "Shows the predicted impact point of throws and shots",
+    "category": "VISUALS",
+    "settings": []
+  },
+  {
+    "id": "ViewModel",
+    "name": "ViewModel",
+    "description": "First-person hand placement and mouse editor",
+    "category": "VISUALS",
+    "settings": [
+      {
+        "name": "Mode",
+        "type": "choice",
+        "value": "Sliders",
+        "options": [
+          "Sliders",
+          "New"
+        ]
+      }
+    ]
+  }
+]
