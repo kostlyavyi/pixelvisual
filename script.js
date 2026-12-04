@@ -211,12 +211,12 @@ async function navigateTo(page, { push = true } = {}) {
     const currentShell = document.querySelector('.page-shell');
     if (!nextShell || !currentShell) throw new Error('Page layout is unavailable');
 
-    // Give the outgoing screen time to dissolve into the new one.
+    // Overlap a soft glass sweep with the outgoing and incoming screens.
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!reduceMotion) {
       document.body.classList.add('page-changing');
       currentShell.classList.add('page-exit');
-      await new Promise(resolve => setTimeout(resolve, 230));
+      await new Promise(resolve => setTimeout(resolve, 190));
       if (token !== navigationToken) { document.body.classList.remove('page-changing'); return; }
     }
 
@@ -234,7 +234,7 @@ async function navigateTo(page, { push = true } = {}) {
     mountPage();
     if (!reduceMotion) {
       nextShell.addEventListener('animationend', () => nextShell.classList.remove('page-enter'), { once: true });
-      window.setTimeout(() => document.body.classList.remove('page-changing'), 760);
+      window.setTimeout(() => document.body.classList.remove('page-changing'), 650);
     }
     const menuRuntime = nextDocument.querySelector('script[src*="menu.js"]');
     if (page === 'menu' && menuRuntime) {
