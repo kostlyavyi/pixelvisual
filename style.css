@@ -230,3 +230,15 @@ body:has(.page-shell.page-about){display:flex;justify-content:center;align-items
 @media(max-width:420px){.mod-ui-mark{width:30px}.mod-ui-mark img{width:29px;height:29px}.mod-ui-title{min-width:105px}.profile-select select{max-width:70px}.menu-search{width:105px}.mod-ui-top{column-gap:5px}.view-count .live-pill{font-size:6px;padding:4px 5px}.category-heading{gap:8px}}
 @media(prefers-reduced-motion:reduce){.mod-ui,.audio-demo.playing .audio-disc{animation:none}.category-button,.module-row,.preview-switch,.special-card,.special-pill,.theme-choice{transition:none}}
 
+:root{--portal-x:50vw;--portal-y:50vh}
+body:after{position:fixed;z-index:100;inset:0;content:"";pointer-events:none;opacity:0;background:radial-gradient(circle at var(--portal-x) var(--portal-y),#fff 0,#ffffffd9 2px,#ffffff66 4px,transparent 13px),radial-gradient(ellipse at var(--portal-x) var(--portal-y),#ffffff24,transparent 34%),repeating-conic-gradient(from 0deg at var(--portal-x) var(--portal-y),transparent 0deg 17deg,#ffffff0b 18deg 19deg,transparent 20deg 36deg);mix-blend-mode:screen;transition:opacity .18s ease}
+body.page-changing:after{opacity:1;animation:portal-flare .76s cubic-bezier(.2,.8,.2,1) both}
+.page-shell.page-exit{animation:portal-leave .23s ease-in both}
+.page-shell.page-enter{animation:portal-arrive .72s cubic-bezier(.16,1,.3,1) both}
+.page-shell:before{animation:nebula-drift 16s ease-in-out infinite alternate}
+.page-shell:after{animation:nebula-drift 19s ease-in-out infinite alternate-reverse}
+@keyframes portal-leave{to{opacity:0;transform:scale(.975) translateY(12px);filter:blur(8px)}}
+@keyframes portal-arrive{0%{opacity:0;transform:scale(1.035) translateY(16px);filter:blur(12px)}65%{opacity:1;filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
+@keyframes portal-flare{0%{opacity:0;transform:scale(.3)}22%{opacity:1}58%{opacity:.75}100%{opacity:0;transform:scale(1.8)}}
+@keyframes nebula-drift{from{transform:translate3d(-12px,-9px,0) scale(.96)}to{transform:translate3d(18px,12px,0) scale(1.06)}}
+@media(prefers-reduced-motion:reduce){body:after{display:none}.page-shell.page-exit,.page-shell.page-enter,.page-shell:before,.page-shell:after{animation:none}}

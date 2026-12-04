@@ -6,6 +6,7 @@ const siteRoot = pathName.endsWith('.html') ? pathName.slice(0, pathName.lastInd
 let activePage = pageFiles[initialFile];
 let pageCleanup = () => {};
 let pendingNavigation = null;
+let navigationToken = 0;
 
 // Keep the real page content for direct legacy links, then normalize the address.
 history.replaceState({ pixelVisualPage: activePage }, '', siteRoot);
@@ -200,6 +201,7 @@ async function navigateTo(page, { push = true } = {}) {
   if (!pageFiles[`${page}.html`]) return;
   pendingNavigation?.abort();
   pendingNavigation = new AbortController();
+  const token = ++navigationToken;
   try {
     const response = await fetch(new URL(`${page}.html`, `${location.origin}${siteRoot}`), { cache: 'no-store', signal: pendingNavigation.signal });
     if (!response.ok) throw new Error(`Page request failed: ${response.status}`);
@@ -209,7 +211,17 @@ async function navigateTo(page, { push = true } = {}) {
     const currentShell = document.querySelector('.page-shell');
     if (!nextShell || !currentShell) throw new Error('Page layout is unavailable');
 
+    // Give the outgoing screen time to dissolve into the new one.
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduceMotion) {
+      document.body.classList.add('page-changing');
+      currentShell.classList.add('page-exit');
+      await new Promise(resolve => setTimeout(resolve, 230));
+      if (token !== navigationToken) { document.body.classList.remove('page-changing'); return; }
+    }
+
     window.pixelVisualMenuAbort?.abort();
+    nextShell.classList.add('page-enter');
     currentShell.replaceWith(nextShell);
     document.title = nextDocument.title;
     const nextDescription = nextDocument.querySelector('meta[name="description"]')?.content;
@@ -220,6 +232,10 @@ async function navigateTo(page, { push = true } = {}) {
     else history.replaceState({ pixelVisualPage: page }, '', siteRoot);
     window.scrollTo({ top: 0, behavior: 'auto' });
     mountPage();
+    if (!reduceMotion) {
+      nextShell.addEventListener('animationend', () => nextShell.classList.remove('page-enter'), { once: true });
+      window.setTimeout(() => document.body.classList.remove('page-changing'), 760);
+    }
     const menuRuntime = nextDocument.querySelector('script[src*="menu.js"]');
     if (page === 'menu' && menuRuntime) {
       const runtime = document.createElement('script');
