@@ -109,6 +109,7 @@ function mountPage() {
   const releaseList = document.querySelector('#releaseList');
   if (releaseList) {
     const releases = [
+      { version: '1.3', minecraft: '1.21.4', file: 'downloads/Pixel-1.3.jar' },
       { version: '1.2', minecraft: '1.21.4', file: 'https://github.com/kostlyavyi/pixelvisual/releases/download/minecraft-1.21.4/Pixel-1.2.jar' },
       { version: '1.1', minecraft: '1.21.4', file: 'https://github.com/kostlyavyi/pixelvisual/releases/download/minecraft-1.21.4/Pixel-1.1.jar' },
       { version: '1.0', minecraft: '1.21.4', file: 'https://github.com/kostlyavyi/pixelvisual/releases/download/minecraft-1.21.4/Pixel-1.0.jar' }
@@ -184,11 +185,11 @@ function mountPage() {
       });
       if (versionStamp) versionStamp.textContent = `JAVA ${selectedMinecraft} · FABRIC`;
       if (!latest) {
-        releaseList.innerHTML = '<p class="release-empty">Для Minecraft 1.21.11 версии мода пока не добавлены.</p>';
+        releaseList.innerHTML = '<p class="release-empty">Сборка для Minecraft 1.21.11 пока готовится. Уже доступны версии для Minecraft 1.21.4.</p>';
         if (archiveCount) archiveCount.textContent = '0 версий';
         if (archiveToggle) archiveToggle.disabled = true;
         setDownload(null);
-        if (note) note.textContent = 'Загрузки для Minecraft 1.21.11 появятся здесь, когда будут добавлены файлы.';
+        if (note) note.textContent = 'Следи за обновлениями: сборка PixelVisual для Minecraft 1.21.11 появится отдельным релизом.';
         return;
       }
       renderRelease(latest, releaseList, true);
