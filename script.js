@@ -5,8 +5,25 @@ const initialFile = pageNames.find(file => pathName.endsWith(`/${file}`)) || 'in
 const siteRoot = pathName.endsWith('.html') ? pathName.slice(0, pathName.lastIndexOf('/') + 1) : pathName.endsWith('/') ? pathName : `${pathName}/`;
 let activePage = pageFiles[initialFile];
 let pageCleanup = () => {};
-let pendingNavigation = null;
 let navigationToken = 0;
+const pageDocuments = new Map();
+
+function loadPageDocument(page) {
+  const file = `${page}.html`;
+  if (!pageDocuments.has(file)) {
+    const request = fetch(new URL(file, `${location.origin}${siteRoot}`), { cache: 'no-cache' })
+      .then(response => {
+        if (!response.ok) throw new Error(`Page request failed: ${response.status}`);
+        return response.text();
+      })
+      .catch(error => {
+        pageDocuments.delete(file);
+        throw error;
+      });
+    pageDocuments.set(file, request);
+  }
+  return pageDocuments.get(file);
+}
 
 // Keep the real page content for direct legacy links, then normalize the address.
 history.replaceState({ pixelVisualPage: activePage }, '', siteRoot);
@@ -198,28 +215,26 @@ function mountPage() {
 }
 
 async function navigateTo(page, { push = true } = {}) {
-  if (!pageFiles[`${page}.html`]) return;
-  pendingNavigation?.abort();
-  pendingNavigation = new AbortController();
+  if (!pageFiles[`${page}.html`] || page === activePage) return;
   const token = ++navigationToken;
   try {
-    const response = await fetch(new URL(`${page}.html`, `${location.origin}${siteRoot}`), { cache: 'no-store', signal: pendingNavigation.signal });
-    if (!response.ok) throw new Error(`Page request failed: ${response.status}`);
-    const html = await response.text();
-    const nextDocument = new DOMParser().parseFromString(html, 'text/html');
+    const nextHTML = await loadPageDocument(page);
+    if (token !== navigationToken) return;
+    const nextDocument = new DOMParser().parseFromString(nextHTML, 'text/html');
     const nextShell = nextDocument.querySelector('.page-shell');
     const currentShell = document.querySelector('.page-shell');
     if (!nextShell || !currentShell) throw new Error('Page layout is unavailable');
 
-    // Overlap a soft glass sweep with the outgoing and incoming screens.
+    // Keep the transition on compositor-friendly opacity and transform properties.
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!reduceMotion) {
-      document.body.classList.add('page-changing');
       currentShell.classList.add('page-exit');
-      await new Promise(resolve => setTimeout(resolve, 190));
-      if (token !== navigationToken) { document.body.classList.remove('page-changing'); return; }
+      await new Promise(resolve => setTimeout(resolve, 120));
+      if (token !== navigationToken) return;
     }
 
+    window.pixelVisualMenuRuntimeElement?.remove();
+    window.pixelVisualMenuRuntimeElement = null;
     window.pixelVisualMenuAbort?.abort();
     nextShell.classList.add('page-enter');
     currentShell.replaceWith(nextShell);
@@ -234,22 +249,43 @@ async function navigateTo(page, { push = true } = {}) {
     mountPage();
     if (!reduceMotion) {
       nextShell.addEventListener('animationend', () => nextShell.classList.remove('page-enter'), { once: true });
-      window.setTimeout(() => document.body.classList.remove('page-changing'), 650);
     }
     const menuRuntime = nextDocument.querySelector('script[src*="menu.js"]');
     if (page === 'menu' && menuRuntime) {
       const runtime = document.createElement('script');
       runtime.src = menuRuntime.getAttribute('src');
       runtime.dataset.pixelvisualRuntime = 'menu';
+      window.pixelVisualMenuRuntimeElement = runtime;
       document.body.append(runtime);
     }
   } catch (error) {
-    if (error.name !== 'AbortError') window.location.href = new URL(`${page}.html`, `${location.origin}${siteRoot}`);
+    if (token === navigationToken) window.location.href = new URL(`${page}.html`, `${location.origin}${siteRoot}`);
   }
 }
 
+function warmPageDocuments() {
+  pageNames.forEach(file => {
+    const page = pageFiles[file];
+    if (page !== activePage) loadPageDocument(page).catch(() => {});
+  });
+}
+
+document.addEventListener('pointerover', event => {
+  const target = event.target instanceof Element ? event.target : null;
+  const link = target?.closest('a[href]');
+  if (!link) return;
+  const url = new URL(link.href, location.href);
+  const file = url.pathname.split('/').pop();
+  const page = pageFiles[file];
+  if (url.origin === location.origin && page && page !== activePage) loadPageDocument(page).catch(() => {});
+});
+
+if ('requestIdleCallback' in window) window.requestIdleCallback(warmPageDocuments, { timeout: 1400 });
+else window.setTimeout(warmPageDocuments, 350);
+
 document.addEventListener('click', event => {
-  const link = event.target.closest('a[href]');
+  const target = event.target instanceof Element ? event.target : null;
+  const link = target?.closest('a[href]');
   if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target || link.hasAttribute('download')) return;
   const url = new URL(link.href, location.href);
   const file = url.pathname.split('/').pop();
